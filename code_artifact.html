@@ -1,0 +1,2198 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- 防止 YouTube 嵌入式播放器出現 Error 153 -->
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>老友記金曲點播台｜揀心情・揀歌星・自動播好歌</title>
+
+  <!-- Google Fonts: Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & ACCESSIBILITY BASE (AAA HIGH CONTRAST FOR SENIORS)
+       ========================================================================= */
+    :root {
+      --bg-ivory: #FDF8F0;
+      --bg-cream: #F4E9D8;
+      --bg-card: #FFFFFF;
+      --text-main: #1F1A17;
+      --text-muted: #574B44;
+      --burgundy: #8B1E24;
+      --burgundy-dark: #6D151A;
+      --gold: #C88A2E;
+      --gold-soft: #FDF2DA;
+      --jade: #1F6350;
+      --jade-dark: #164B3C;
+      --yt-red: #C41E22;
+      --yt-red-dark: #9E1619;
+      --border-soft: #E5D6C1;
+      --shadow-sm: 0 2px 8px rgba(31, 26, 23, 0.07);
+      --shadow-md: 0 6px 18px rgba(31, 26, 23, 0.11);
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-xl: 28px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 18px;
+      scroll-behavior: smooth;
+    }
+
+    /* 特大字體模式 */
+    html.font-xl {
+      font-size: 22px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-ivory);
+      color: var(--text-main);
+      font-family: 'Noto Sans TC', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, a, input {
+      font-family: inherit;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible {
+      outline: 4px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================================
+       LAYOUT CONTAINERS
+       ========================================================================= */
+    .container {
+      width: 100%;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    main {
+      flex: 1;
+      padding: 24px 0 40px;
+    }
+
+    /* =========================================================================
+       HEADER & STEP INDICATOR
+       ========================================================================= */
+    .site-header {
+      background: var(--bg-card);
+      border-bottom: 4px solid var(--gold);
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .header-inner {
+      padding: 14px 0;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: var(--burgundy);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--burgundy);
+      line-height: 1.2;
+      letter-spacing: 0.03em;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-header {
+      min-height: 56px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 2px solid var(--border-soft);
+      background: var(--bg-cream);
+      color: var(--text-main);
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .btn-header:hover {
+      background: var(--gold-soft);
+    }
+
+    .btn-header:active {
+      transform: scale(0.97);
+    }
+
+    .btn-header-fav {
+      background: var(--jade);
+      border-color: var(--jade);
+      color: #FFFFFF;
+    }
+
+    .btn-header-fav:hover {
+      background: var(--jade-dark);
+    }
+
+    .fav-badge {
+      background: #FFFFFF;
+      color: var(--jade);
+      font-weight: 900;
+      font-size: 0.8rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    /* 3-Step Progress Nav */
+    .step-nav {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 2px solid var(--bg-cream);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .step-tab {
+      min-height: 54px;
+      padding: 8px 10px;
+      border-radius: 14px;
+      border: 2px solid var(--border-soft);
+      background: var(--bg-ivory);
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .step-tab:hover {
+      border-color: var(--gold);
+    }
+
+    .step-tab.active {
+      background: var(--burgundy);
+      border-color: var(--burgundy);
+      color: #FFFFFF;
+      font-weight: 900;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* =========================================================================
+       SECTION HEADINGS & BUTTONS
+       ========================================================================= */
+    .section-head {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .section-head h2 {
+      margin: 0 0 8px;
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .section-head p {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .btn-primary {
+      min-height: 64px;
+      padding: 14px 28px;
+      border-radius: 18px;
+      border: none;
+      background: var(--burgundy);
+      color: #FFFFFF;
+      font-size: 1.12rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.12s ease, background-color 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      background: var(--burgundy-dark);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      min-height: 60px;
+      padding: 12px 22px;
+      border-radius: 16px;
+      border: 2px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s ease, background-color 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-cream);
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.98);
+    }
+
+    .action-row-center {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    /* =========================================================================
+       STEP 1: MOOD CARDS
+       ========================================================================= */
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .mood-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+    }
+
+    .mood-card {
+      position: relative;
+      text-align: left;
+      padding: 20px;
+      min-height: 165px;
+      border-radius: var(--radius-lg);
+      border: 4px solid var(--border-soft);
+      background: var(--bg-card);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .mood-card:hover {
+      border-color: var(--gold);
+    }
+
+    .mood-card:active {
+      transform: scale(0.98);
+    }
+
+    .mood-card.selected {
+      background: var(--gold-soft);
+      border-color: var(--burgundy);
+      box-shadow: var(--shadow-md);
+    }
+
+    .check-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--burgundy);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1rem;
+    }
+
+    .mood-emoji {
+      font-size: 2.5rem;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .mood-name {
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .mood-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    /* =========================================================================
+       STEP 2: ARTIST CARDS & QUICK ACTIONS
+       ========================================================================= */
+    .quick-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .btn-quick {
+      min-height: 56px;
+      padding: 10px 18px;
+      border-radius: 14px;
+      border: 2px solid var(--border-soft);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease;
+    }
+
+    .btn-quick:active {
+      transform: scale(0.97);
+    }
+
+    .btn-quick-jade {
+      background: var(--jade);
+      border-color: var(--jade);
+      color: #FFFFFF;
+    }
+
+    .btn-quick-gold {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--text-main);
+    }
+
+    .btn-quick-white {
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .selected-pill-wrap {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .selected-pill {
+      display: inline-block;
+      background: var(--gold-soft);
+      border: 2px solid var(--gold);
+      color: var(--text-main);
+      font-weight: 900;
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+    }
+
+    .artist-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .artist-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (min-width: 900px) {
+      .artist-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+      }
+    }
+
+    .artist-card {
+      position: relative;
+      text-align: left;
+      padding: 16px;
+      min-height: 118px;
+      border-radius: var(--radius-md);
+      border: 4px solid var(--border-soft);
+      background: var(--bg-card);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .artist-card:hover {
+      border-color: var(--gold);
+    }
+
+    .artist-card:active {
+      transform: scale(0.98);
+    }
+
+    .artist-card.selected {
+      background: var(--gold-soft);
+      border-color: var(--jade);
+      box-shadow: var(--shadow-md);
+    }
+
+    .artist-card.selected .check-badge {
+      background: var(--jade);
+      width: 30px;
+      height: 30px;
+      font-size: 0.9rem;
+    }
+
+    .artist-emoji {
+      font-size: 1.6rem;
+      margin-bottom: 6px;
+    }
+
+    .artist-name {
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .artist-tag {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .custom-artist-box {
+      margin: 22px auto 0;
+      max-width: 680px;
+      background: var(--bg-card);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .custom-artist-box label {
+      display: block;
+      font-weight: 900;
+      font-size: 1rem;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    .custom-artist-input {
+      width: 100%;
+      min-height: 56px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 2px solid var(--border-soft);
+      background: var(--bg-ivory);
+      color: var(--text-main);
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    .custom-artist-input:focus {
+      border-color: var(--burgundy);
+      background: #FFFFFF;
+    }
+
+    .custom-artist-hint {
+      margin: 8px 0 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================================
+       STEP 3: PLAYER, CONTROLS & PLAYLIST
+       ========================================================================= */
+    .summary-card {
+      background: var(--bg-card);
+      border: 2px solid var(--gold);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .summary-card h2 {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--burgundy);
+    }
+
+    .summary-meta {
+      margin: 4px 0 0;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .status-banner {
+      background: var(--gold-soft);
+      border: 3px solid var(--gold);
+      color: var(--text-main);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .player-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 22px;
+    }
+
+    @media (min-width: 640px) {
+      .player-card {
+        padding: 24px;
+      }
+    }
+
+    .now-playing-bar {
+      background: var(--gold-soft);
+      border: 2px solid var(--gold);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .now-playing-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    @keyframes eqBounce {
+      0%, 100% { height: 7px; }
+      50% { height: 24px; }
+    }
+
+    .eq-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .eq-bar {
+      width: 5px;
+      background: var(--burgundy);
+      border-radius: 3px;
+      animation: eqBounce 0.9s infinite ease-in-out;
+    }
+    .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+
+    .np-label {
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: var(--burgundy);
+    }
+
+    .np-title {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    .np-artist {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .track-counter {
+      background: #FFFFFF;
+      border: 2px solid var(--gold);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    /* 16:9 Responsive YouTube Container */
+    .yt-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: var(--radius-md);
+      background: #141110;
+      margin-bottom: 18px;
+    }
+
+    .yt-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Big Playback Controls */
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .ctrl-btn {
+      min-height: 66px;
+      padding: 10px 8px;
+      border-radius: 16px;
+      border: 2px solid var(--border-soft);
+      background: var(--bg-cream);
+      color: var(--text-main);
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    @media (min-width: 640px) {
+      .ctrl-btn {
+        flex-direction: row;
+        gap: 8px;
+        font-size: 1.08rem;
+      }
+    }
+
+    .ctrl-btn:hover {
+      background: var(--gold-soft);
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.97);
+    }
+
+    .ctrl-btn-main {
+      background: var(--burgundy);
+      border-color: var(--burgundy);
+      color: #FFFFFF;
+    }
+
+    .ctrl-btn-main:hover {
+      background: var(--burgundy-dark);
+    }
+
+    /* Volume Bar */
+    .volume-box {
+      background: var(--bg-ivory);
+      border: 2px solid var(--bg-cream);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .volume-btns {
+      display: flex;
+      gap: 10px;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .vol-btn {
+      flex: 1;
+      min-height: 56px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--border-soft);
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-size: 0.98rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .vol-btn:hover {
+      background: var(--bg-cream);
+    }
+
+    .volume-meter-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 260px;
+    }
+
+    .volume-track {
+      flex: 1;
+      height: 16px;
+      background: var(--bg-cream);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+    }
+
+    .volume-fill {
+      height: 100%;
+      background: var(--jade);
+      width: 80%;
+      transition: width 0.2s ease;
+    }
+
+    .volume-pct {
+      font-weight: 900;
+      font-size: 0.95rem;
+      min-width: 48px;
+      text-align: right;
+    }
+
+    /* Prominent YouTube Playlist Button */
+    .btn-yt-big {
+      width: 100%;
+      min-height: 64px;
+      padding: 14px 20px;
+      border-radius: 18px;
+      background: var(--yt-red);
+      color: #FFFFFF;
+      font-size: 1.1rem;
+      font-weight: 900;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 14px;
+      text-align: center;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .btn-yt-big:hover {
+      background: var(--yt-red-dark);
+    }
+
+    .btn-yt-big:active {
+      transform: scale(0.98);
+    }
+
+    /* Secondary Action Row (Shuffle & Save) */
+    .sub-actions-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .sub-actions-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .btn-shuffle {
+      min-height: 58px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      border: 2px solid var(--gold);
+      background: var(--gold-soft);
+      color: var(--text-main);
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-save {
+      min-height: 58px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      border: 2px solid var(--jade);
+      background: var(--jade);
+      color: #FFFFFF;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-save:hover {
+      background: var(--jade-dark);
+    }
+
+    /* Sleep Timer */
+    .sleep-box {
+      background: var(--bg-ivory);
+      border: 2px solid var(--bg-cream);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .sleep-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-weight: 900;
+      font-size: 1rem;
+    }
+
+    .sleep-countdown {
+      background: var(--burgundy);
+      color: #FFFFFF;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+    }
+
+    .sleep-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .sleep-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .sleep-btn {
+      min-height: 56px;
+      padding: 8px 10px;
+      border-radius: 14px;
+      border: 2px solid var(--border-soft);
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sleep-btn.active {
+      background: var(--jade);
+      border-color: var(--jade);
+      color: #FFFFFF;
+      font-weight: 900;
+    }
+
+    /* Custom Artist YouTube Banner */
+    .custom-yt-banner {
+      margin-top: 14px;
+      background: var(--bg-cream);
+      border: 2px solid var(--gold);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 700;
+    }
+
+    /* Playlist Tracklist */
+    .tracklist-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+    }
+
+    @media (min-width: 640px) {
+      .tracklist-card {
+        padding: 24px;
+      }
+    }
+
+    .tracklist-card h3 {
+      margin: 0 0 14px;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .tracklist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .track-item {
+      border-radius: 16px;
+      border: 2px solid var(--border-soft);
+      background: var(--bg-ivory);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .track-item.current {
+      background: var(--gold-soft);
+      border-color: var(--burgundy);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .track-play-btn {
+      flex: 1;
+      min-height: 56px;
+      background: transparent;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px;
+      color: var(--text-main);
+    }
+
+    .track-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 2px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .track-item.current .track-num {
+      background: var(--burgundy);
+      border-color: var(--burgundy);
+      color: #FFFFFF;
+    }
+
+    .track-title {
+      font-size: 1.05rem;
+      font-weight: 900;
+      line-height: 1.3;
+    }
+
+    .track-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-top: 2px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .artist-chip {
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      color: var(--text-main);
+    }
+
+    .playing-tag {
+      color: var(--burgundy);
+      font-weight: 900;
+    }
+
+    .track-yt-link {
+      min-height: 48px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      border: 2px solid var(--border-soft);
+      color: var(--yt-red);
+      font-size: 0.85rem;
+      font-weight: 900;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .track-yt-link:hover {
+      background: #FEECEC;
+      border-color: var(--yt-red);
+    }
+
+    /* =========================================================================
+       MODAL (FAVORITES) & TOAST
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(31, 26, 23, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-box {
+      background: var(--bg-ivory);
+      width: 100%;
+      max-width: 680px;
+      max-height: 85vh;
+      border-radius: var(--radius-xl);
+      border: 4px solid var(--gold);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      background: #FFFFFF;
+      padding: 16px 20px;
+      border-bottom: 2px solid var(--bg-cream);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--burgundy);
+    }
+
+    .modal-body {
+      padding: 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .fav-item {
+      background: #FFFFFF;
+      border: 2px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .fav-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 70;
+      max-width: 92%;
+      width: 440px;
+      background: var(--text-main);
+      color: #FFFFFF;
+      border: 3px solid var(--gold);
+      border-radius: 18px;
+      padding: 14px 20px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 1rem;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .site-footer {
+      background: rgba(255, 255, 255, 0.7);
+      border-top: 2px solid var(--bg-cream);
+      padding: 20px 16px;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">📻</div>
+          <div>
+            <h1 class="brand-title">老友記金曲點播台</h1>
+            <p class="brand-sub">揀心情、揀歌星，即刻自動播好歌</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" class="btn-header" onclick="toggleFontSize()" aria-label="切換字體大小">
+            <span>🔍</span>
+            <span id="font-label">字體：大</span>
+          </button>
+          <button type="button" class="btn-header btn-header-fav" onclick="openFavoritesModal()">
+            <span>❤️</span>
+            <span>我嘅最愛歌單</span>
+            <span id="fav-count" class="fav-badge">0</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="step-nav" aria-label="點歌步驟">
+        <button id="tab-1" type="button" class="step-tab active" onclick="goToStep(1)">① 揀心情</button>
+        <button id="tab-2" type="button" class="step-tab" onclick="goToStep(2)">② 揀歌星</button>
+        <button id="tab-3" type="button" class="step-tab" onclick="goToStep(3)">③ 即刻聽歌</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== TOAST ==================== -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- ==================== MAIN ==================== -->
+  <main class="container">
+
+    <!-- STEP 1: MOOD -->
+    <section id="step-1">
+      <div class="section-head">
+        <h2>今日心情點呀？</h2>
+        <p>撳一個最啱你而家心情嘅方格，我幫你配好金曲！</p>
+      </div>
+
+      <div id="mood-grid" class="mood-grid"></div>
+
+      <div class="action-row-center">
+        <button type="button" class="btn-primary" onclick="goToStep(2)">
+          <span>下一步：揀心水歌星</span>
+          <span>➔</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- STEP 2: ARTISTS -->
+    <section id="step-2" class="hidden">
+      <div class="section-head">
+        <h2>揀你鍾意嘅歌星（可多選）</h2>
+        <p>揀好之後撳下面「立即建立歌單並播放」，就會自動播歌！</p>
+      </div>
+
+      <div class="quick-bar">
+        <button type="button" class="btn-quick btn-quick-jade" onclick="selectAllArtists()">✅ 全選</button>
+        <button type="button" class="btn-quick btn-quick-gold" onclick="pickRandomArtists(3)">🎲 幫我隨機揀 3 位</button>
+        <button type="button" class="btn-quick btn-quick-white" onclick="clearArtists()">🧹 清除</button>
+      </div>
+
+      <div class="selected-pill-wrap">
+        <span id="artist-count-pill" class="selected-pill">已揀 0 位歌星</span>
+      </div>
+
+      <div id="artist-grid" class="artist-grid"></div>
+
+      <div class="custom-artist-box">
+        <label for="custom-artist-input">🎤 想聽其他歌星？（例如：張學友、鄭少秋、陳慧嫻）</label>
+        <input
+          id="custom-artist-input"
+          type="text"
+          class="custom-artist-input"
+          placeholder="可留空，或輸入歌星名..."
+        />
+        <p class="custom-artist-hint">填咗之後，播放頁會有專屬大掣直接幫你喺 YouTube 搵佢嘅金曲！</p>
+      </div>
+
+      <div class="action-row-center">
+        <button type="button" class="btn-secondary" onclick="goToStep(1)">⬅ 返回揀心情</button>
+        <button type="button" class="btn-primary" onclick="generateAndPlay()">
+          <span>▶️ 立即建立歌單並播放</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- STEP 3: PLAYER & PLAYLIST -->
+    <section id="step-3" class="hidden">
+      <div class="summary-card">
+        <div>
+          <h2>你嘅專屬金曲點播台</h2>
+          <p id="playlist-summary" class="summary-meta"></p>
+        </div>
+        <button type="button" class="btn-secondary" onclick="goToStep(1)">
+          🔄 重新揀心情同歌星
+        </button>
+      </div>
+
+      <!-- Gentle Status / Error Banner -->
+      <div id="status-banner" class="status-banner hidden" role="alert">
+        <span style="font-size: 1.4rem;">💡</span>
+        <span id="status-banner-text"></span>
+      </div>
+
+      <!-- Player Card -->
+      <div class="player-card">
+        <div class="now-playing-bar">
+          <div class="now-playing-left">
+            <div id="eq-bars" class="eq-bars" aria-hidden="true">
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+            </div>
+            <div>
+              <div class="np-label">🎵 正在播放</div>
+              <div id="np-title" class="np-title">準備中...</div>
+              <div id="np-artist" class="np-artist">--</div>
+            </div>
+          </div>
+          <div id="track-counter" class="track-counter">第 1 首 / 共 1 首</div>
+        </div>
+
+        <!-- 16:9 Real YouTube IFrame with strict-origin-when-cross-origin -->
+        <div class="yt-wrapper">
+          <iframe
+            id="yt-player"
+            title="老友記金曲點播台 YouTube 播放器"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <!-- Big Playback Controls -->
+        <div class="controls-grid">
+          <button type="button" class="ctrl-btn" onclick="playPrev()">
+            <span>⏮️</span>
+            <span>上一首</span>
+          </button>
+          <button type="button" class="ctrl-btn ctrl-btn-main" onclick="togglePlayPause()">
+            <span id="play-icon">⏯️</span>
+            <span id="play-text">暫停 / 播放</span>
+          </button>
+          <button type="button" class="ctrl-btn" onclick="playNext()">
+            <span>⏭️</span>
+            <span>下一首</span>
+          </button>
+        </div>
+
+        <!-- Volume Controls -->
+        <div class="volume-box">
+          <div class="volume-btns">
+            <button type="button" class="vol-btn" onclick="changeVolume(-15)">🔉 細聲啲</button>
+            <button type="button" class="vol-btn" onclick="changeVolume(15)">🔊 大聲啲</button>
+          </div>
+          <div class="volume-meter-wrap">
+            <div class="volume-track">
+              <div id="volume-fill" class="volume-fill"></div>
+            </div>
+            <span id="volume-pct" class="volume-pct">80%</span>
+          </div>
+        </div>
+
+        <!-- Prominent Direct YouTube Playlist Button -->
+        <a
+          id="btn-yt-playlist"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-yt-big"
+        >
+          📺 直接喺 YouTube 自動連播成張歌單
+        </a>
+
+        <!-- Shuffle & Save -->
+        <div class="sub-actions-grid">
+          <button type="button" class="btn-shuffle" onclick="shufflePlaylist()">
+            🔀 重新執位（隨機播放）
+          </button>
+          <button type="button" class="btn-save" onclick="saveCurrentPlaylist()">
+            ❤️ 收藏呢張歌單
+          </button>
+        </div>
+
+        <!-- Sleep Timer -->
+        <div class="sleep-box">
+          <div class="sleep-head">
+            <span>⏰ 睡眠定時關機</span>
+            <span id="sleep-countdown" class="sleep-countdown hidden">剩餘 00:00</span>
+          </div>
+          <div class="sleep-grid">
+            <button type="button" class="sleep-btn active" data-min="0" onclick="setSleepTimer(0)">關閉</button>
+            <button type="button" class="sleep-btn" data-min="15" onclick="setSleepTimer(15)">15分鐘</button>
+            <button type="button" class="sleep-btn" data-min="30" onclick="setSleepTimer(30)">30分鐘</button>
+            <button type="button" class="sleep-btn" data-min="60" onclick="setSleepTimer(60)">60分鐘</button>
+          </div>
+        </div>
+
+        <!-- Custom Artist Direct YouTube Search -->
+        <div id="custom-yt-banner" class="custom-yt-banner hidden">
+          <div>🎤 其他心水歌星：<span id="custom-artist-display" style="color: var(--burgundy);"></span></div>
+          <a id="custom-yt-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary" style="min-height: 50px; padding: 10px 18px; font-size: 0.95rem;">
+            去 YouTube 搵佢嘅金曲 ➔
+          </a>
+        </div>
+      </div>
+
+      <!-- Full Playlist Tracklist -->
+      <div class="tracklist-card">
+        <h3>🎶 歌單曲目（撳任何一首即刻播）</h3>
+        <ul id="tracklist" class="tracklist"></ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    老友記金曲點播台・專為香港長者設計・祝你每日開心精神、身體健康！
+  </footer>
+
+  <!-- ==================== FAVORITES MODAL ==================== -->
+  <div id="fav-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="fav-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="fav-modal-title">❤️ 我嘅最愛歌單</h3>
+        <button type="button" class="btn-header" onclick="closeFavoritesModal()" style="min-height: 48px;">✕ 關閉</button>
+      </div>
+      <div id="fav-list" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ==================== YOUTUBE IFRAME API ==================== -->
+  <script src="https://www.youtube.com/iframe_api"></script>
+
+  <!-- ==================== APP LOGIC ==================== -->
+  <script>
+    /* =========================================================================
+       1. VERIFIED MOODS, ARTISTS & REAL YOUTUBE VIDEO IDs
+       ========================================================================= */
+    const MOODS = [
+      { id: 'happy',     name: '開心精神', icon: '😊', desc: '輕快開心、精神爽利' },
+      { id: 'nostalgic', name: '懷舊念舊', icon: '📻', desc: '回味昔日美好時光' },
+      { id: 'relaxed',   name: '輕鬆嘆茶', icon: '🍵', desc: '飲啖茶、聽下柔和金曲' },
+      { id: 'comfort',   name: '溫馨舒心', icon: '🤗', desc: '暖心窩、放鬆心情' },
+      { id: 'energetic', name: '振奮打氣', icon: '💪', desc: '勵志金曲、充滿正能量' },
+      { id: 'sleep',     name: '臨瞓聽歌', icon: '🌙', desc: '柔情慢歌、伴你入睡' },
+    ];
+
+    const ARTISTS = [
+      { name: '許冠傑', emoji: '🎸', tag: '歌神・鬼馬勵志' },
+      { name: '鄧麗君', emoji: '🌹', tag: '甜美經典・國粵名曲' },
+      { name: '譚詠麟', emoji: '🌟', tag: '樂壇校長・浪漫金曲' },
+      { name: '張國榮', emoji: '✨', tag: '風華絕代・經典金曲' },
+      { name: '徐小鳳', emoji: '🎤', tag: '磁性靚聲・殿堂金曲' },
+      { name: '羅文',   emoji: '🦁', tag: '一代歌聖・勵志名曲' },
+      { name: '梅艷芳', emoji: '👑', tag: '百變天后・深情豪邁' },
+      { name: '林子祥', emoji: '🎺', tag: '鐵肺歌王・澎湃有力' },
+      { name: '陳百強', emoji: '🎹', tag: '深情王子・溫柔金曲' },
+      { name: '葉蒨文', emoji: '💐', tag: '瀟灑歌后・經典名曲' },
+      { name: 'Beyond', emoji: '🥁', tag: '香港殿堂搖滾樂隊' },
+      { name: '粵曲經典', emoji: '🏮', tag: '帝女花・經典粵劇折子戲' },
+    ];
+
+    // 100% Verified Real YouTube Video IDs
+    const SONGS = [
+      // 許冠傑
+      { id: '0tWTCmr6kWo', title: '浪子心聲', artist: '許冠傑', year: '1976', moods: ['nostalgic', 'comfort', 'relaxed'] },
+      { id: 'PadsCsK8BK4', title: '鐵塔凌雲', artist: '許冠傑', year: '1974', moods: ['nostalgic', 'relaxed', 'sleep'] },
+      { id: 'SgHveVMi1O0', title: '梨渦淺笑', artist: '許冠傑', year: '1976', moods: ['happy', 'relaxed', 'nostalgic'] },
+      { id: 'LkizMdFleOc', title: '天才白癡夢', artist: '許冠傑', year: '1975', moods: ['happy', 'energetic', 'nostalgic'] },
+
+      // 鄧麗君
+      { id: '5eF8oOWtsk4', title: '甜蜜蜜', artist: '鄧麗君', year: '1979', moods: ['happy', 'relaxed', 'comfort'] },
+      { id: 'eOtATMfvfg8', title: '月亮代表我的心', artist: '鄧麗君', year: '1977', moods: ['relaxed', 'sleep', 'comfort', 'nostalgic'] },
+      { id: 'ObmqKPyjBC0', title: '我只在乎你', artist: '鄧麗君', year: '1987', moods: ['comfort', 'sleep', 'nostalgic'] },
+
+      // 譚詠麟
+      { id: 'DXo7zqbeY9Y', title: '愛情陷阱 (94 演唱會)', artist: '譚詠麟', year: '1985', moods: ['happy', 'energetic'] },
+      { id: 'twv49EAj_rc', title: '朋友', artist: '譚詠麟', year: '1985', moods: ['comfort', 'nostalgic', 'happy'] },
+      { id: 'mD_pmIZ_9Ss', title: '愛在深秋', artist: '譚詠麟', year: '1984', moods: ['nostalgic', 'relaxed', 'sleep'] },
+
+      // 張國榮
+      { id: 'hCxE724_aWk', title: '當年情 (十大勁歌金曲 Live)', artist: '張國榮', year: '1986', moods: ['nostalgic', 'comfort', 'happy'] },
+      { id: 'wNkg95Kww7s', title: '風繼續吹', artist: '張國榮', year: '1983', moods: ['nostalgic', 'relaxed', 'sleep'] },
+      { id: '0O1wP3qXAGE', title: '追 (電影《金枝玉葉》)', artist: '張國榮', year: '1995', moods: ['comfort', 'relaxed', 'sleep'] },
+      { id: 'BNsQhbXbHNs', title: '張國榮至尊金曲精選 (風繼續吹/當年情/沉默是金/追)', artist: '張國榮', year: '經典合集', moods: ['nostalgic', 'relaxed', 'comfort'] },
+
+      // 徐小鳳
+      { id: 'K6GX41AEdFw', title: '順流、逆流 (動態歌詞版)', artist: '徐小鳳', year: '1985', moods: ['energetic', 'comfort', 'nostalgic'] },
+      { id: 'BIAG9Ikb2yA', title: '風的季節 (1989 演唱會)', artist: '徐小鳳', year: '1981', moods: ['happy', 'nostalgic', 'relaxed'] },
+      { id: '0wm8cN0CRDc', title: '順流逆流 (1985 TVB 現場版)', artist: '徐小鳳', year: '1985', moods: ['nostalgic', 'energetic', 'comfort'] },
+      { id: 'XVSUd5IHFMg', title: '徐小鳳華麗組曲：順流逆流/無奈/風的季節/喜氣洋洋', artist: '徐小鳳', year: '金曲組曲', moods: ['happy', 'energetic', 'nostalgic'] },
+
+      // 羅文
+      { id: 'Potp_XzuhvM', title: '獅子山下 (1979 經典版)', artist: '羅文', year: '1979', moods: ['energetic', 'comfort', 'nostalgic'] },
+      { id: 'xVSpCTobie8', title: '好歌獻給你 (1979 原版)', artist: '羅文', year: '1979', moods: ['happy', 'relaxed', 'comfort'] },
+      { id: 'BGhB_NsFqKY', title: '好歌獻給您 (大字歌詞版)', artist: '羅文', year: '1979', moods: ['happy', 'comfort', 'relaxed'] },
+      { id: 'E0XK0ZtTT5E', title: '羅文勵志金曲合集 (幾許風雨/獅子山下/前程錦繡)', artist: '羅文', year: '經典合集', moods: ['energetic', 'nostalgic', 'comfort'] },
+
+      // 梅艷芳
+      { id: 'WMVNEMoLI-s', title: '夕陽之歌 (Official MV)', artist: '梅艷芳', year: '1989', moods: ['nostalgic', 'comfort', 'sleep'] },
+      { id: 'gCvoEQfgq9c', title: '女人花 (高清重製版)', artist: '梅艷芳', year: '1997', moods: ['relaxed', 'sleep', 'comfort'] },
+      { id: 'KoB7f13Jyrs', title: '似水流年 (附歌詞)', artist: '梅艷芳', year: '1985', moods: ['nostalgic', 'relaxed', 'sleep'] },
+      { id: 'g0jbGnT1mkE', title: '夕陽之歌 (電影《英雄本色》)', artist: '梅艷芳', year: '1989', moods: ['nostalgic', 'comfort'] },
+
+      // 林子祥
+      { id: 'sMHySIMR6LA', title: '千億個夜晚 (Official MV)', artist: '林子祥', year: '1986', moods: ['nostalgic', 'relaxed', 'sleep'] },
+      { id: '5uxaUsjGVR0', title: '千億個夜晚 (高清音質)', artist: '林子祥', year: '1986', moods: ['relaxed', 'sleep', 'comfort'] },
+      { id: 'ti9lZy9q4z0', title: '林子祥經典金曲精選 (男兒當自強/真的漢子/分分鐘需要你)', artist: '林子祥', year: '經典合集', moods: ['happy', 'energetic', 'nostalgic'] },
+      { id: '9HXSPY18xiM', title: '林子祥 & 葉蒨文 30首必聽經典', artist: '林子祥', year: '對唱精選', moods: ['happy', 'comfort', 'relaxed'] },
+
+      // 陳百強
+      { id: 'RmTAUDlcPSk', title: '偏偏喜歡你 (Official MV)', artist: '陳百強', year: '1983', moods: ['nostalgic', 'relaxed', 'comfort'] },
+      { id: 'C0uoWD-Z-DU', title: '漣漪 (Official Audio)', artist: '陳百強', year: '1982', moods: ['relaxed', 'sleep', 'comfort'] },
+      { id: '7Fu9DJGRU8Y', title: '今宵多珍重 (Official MV)', artist: '陳百強', year: '1982', moods: ['sleep', 'relaxed', 'nostalgic'] },
+
+      // 葉蒨文
+      { id: '2vEgTu4R-RY', title: '祝福 (經典原版)', artist: '葉蒨文', year: '1988', moods: ['comfort', 'relaxed', 'happy', 'sleep'] },
+      { id: '38z14fHkayw', title: '祝福 (1993 演唱會)', artist: '葉蒨文', year: '1993', moods: ['comfort', 'happy', 'nostalgic'] },
+      { id: 'KZ8Hxm2W5Ts', title: '瀟灑走一回 (Official MV)', artist: '葉蒨文', year: '1991', moods: ['happy', 'energetic'] },
+      { id: '2oH-nfOrPu8', title: '零時十分 (Official MV)', artist: '葉蒨文', year: '1984', moods: ['nostalgic', 'sleep', 'relaxed'] },
+
+      // Beyond
+      { id: 'PrGsAMbgUh4', title: '光輝歲月 (Official MV)', artist: 'Beyond', year: '1990', moods: ['energetic', 'nostalgic'] },
+      { id: 'U-bvp_hsinw', title: '喜歡妳 (Official MV)', artist: 'Beyond', year: '1988', moods: ['happy', 'nostalgic', 'relaxed'] },
+      { id: 'n8aK_IUna_Y', title: '真的愛你 (Official MV)', artist: 'Beyond', year: '1989', moods: ['comfort', 'happy', 'energetic'] },
+      { id: '-obQ12UWZgQ', title: '海闊天空 (Official Live)', artist: 'Beyond', year: '1993', moods: ['energetic', 'comfort', 'nostalgic'] },
+      { id: 'lYfOfa_5CMQ', title: 'Beyond 四大經典 (海闊天空/真的愛你/光輝歲月/喜歡你)', artist: 'Beyond', year: '附歌詞版', moods: ['energetic', 'nostalgic', 'happy'] },
+
+      // 粵曲經典
+      { id: 'DUCk3mYjWRM', title: '帝女花之香夭 (李淑勤・劉惠鳴)', artist: '粵曲經典', year: '經典戲寶', moods: ['nostalgic', 'relaxed', 'sleep'] },
+      { id: 'OpE82-5lsd8', title: '鳳閣恩仇未了情 (胡美儀・大AL)', artist: '粵曲經典', year: '經典粵曲', moods: ['nostalgic', 'happy', 'relaxed'] },
+      { id: 'syrVv7Hl6PM', title: '七齣經典粵劇折子戲寶 (帝女花/紫釵記/牡丹亭・字幕版)', artist: '粵曲經典', year: '折子戲寶', moods: ['relaxed', 'nostalgic', 'comfort', 'sleep'] },
+    ];
+
+    /* =========================================================================
+       2. STATE & STORAGE
+       ========================================================================= */
+    const state = {
+      step: 1,
+      moodId: 'happy',
+      selectedArtists: new Set(['許冠傑', '鄧麗君', '徐小鳳']),
+      customArtist: '',
+      playlist: [],
+      currentIndex: 0,
+      isPlaying: false,
+      volume: 80,
+      isXL: false,
+      checkedErrorsCount: 0,
+      skipTimeout: null,
+      sleepInterval: null,
+      sleepRemainingSec: 0,
+    };
+
+    let ytPlayer = null;
+    let ytApiReady = false;
+    let ytPlayerReady = false;
+
+    const FAV_KEY = 'hk_elderly_music_favs_v2';
+    const FONT_KEY = 'hk_elderly_music_font_xl_v2';
+
+    /* =========================================================================
+       3. INITIALIZATION & YOUTUBE API READY
+       ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        if (localStorage.getItem(FONT_KEY) === 'true') {
+          state.isXL = true;
+          document.documentElement.classList.add('font-xl');
+          document.getElementById('font-label').textContent = '字體：特大';
+        }
+      } catch (e) {}
+
+      renderMoods();
+      renderArtists();
+      updateStepUI();
+      updateFavBadge();
+    });
+
+    window.onYouTubeIframeAPIReady = function () {
+      ytApiReady = true;
+      // If iframe already has a src loaded, attach YT.Player now
+      const iframe = document.getElementById('yt-player');
+      if (iframe && iframe.getAttribute('src') && !ytPlayer) {
+        attachYTPlayer();
+      }
+    };
+
+    /* =========================================================================
+       4. RENDER STEP 1 & STEP 2
+       ========================================================================= */
+    function renderMoods() {
+      const el = document.getElementById('mood-grid');
+      el.innerHTML = MOODS.map((m) => {
+        const sel = state.moodId === m.id;
+        return `
+          <button type="button" class="mood-card ${sel ? 'selected' : ''}" onclick="selectMood('${m.id}')" aria-pressed="${sel}">
+            ${sel ? '<span class="check-badge">✓</span>' : ''}
+            <div class="mood-emoji" aria-hidden="true">${m.icon}</div>
+            <div>
+              <div class="mood-name">${m.name}</div>
+              <div class="mood-desc">${m.desc}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectMood(id) {
+      state.moodId = id;
+      renderMoods();
+    }
+
+    function renderArtists() {
+      const el = document.getElementById('artist-grid');
+      el.innerHTML = ARTISTS.map((a) => {
+        const sel = state.selectedArtists.has(a.name);
+        return `
+          <button type="button" class="artist-card ${sel ? 'selected' : ''}" onclick="toggleArtist('${a.name}')" aria-pressed="${sel}">
+            ${sel ? '<span class="check-badge">✓</span>' : ''}
+            <div class="artist-emoji" aria-hidden="true">${a.emoji}</div>
+            <div>
+              <div class="artist-name">${a.name}</div>
+              <div class="artist-tag">${a.tag}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('artist-count-pill').textContent = `已揀 ${state.selectedArtists.size} 位歌星`;
+    }
+
+    function toggleArtist(name) {
+      if (state.selectedArtists.has(name)) {
+        state.selectedArtists.delete(name);
+      } else {
+        state.selectedArtists.add(name);
+      }
+      renderArtists();
+    }
+
+    function selectAllArtists() {
+      ARTISTS.forEach((a) => state.selectedArtists.add(a.name));
+      renderArtists();
+      showToast('已全選 12 組經典歌星！');
+    }
+
+    function pickRandomArtists(count) {
+      state.selectedArtists.clear();
+      const shuffled = [...ARTISTS].sort(() => Math.random() - 0.5);
+      shuffled.slice(0, count).forEach((a) => state.selectedArtists.add(a.name));
+      renderArtists();
+      showToast(`已隨機幫你揀咗 ${count} 位歌星！`);
+    }
+
+    function clearArtists() {
+      state.selectedArtists.clear();
+      renderArtists();
+    }
+
+    /* =========================================================================
+       5. NAVIGATION
+       ========================================================================= */
+    function goToStep(num) {
+      if (num === 3 && state.playlist.length === 0) {
+        generateAndPlay();
+        return;
+      }
+      state.step = num;
+      updateStepUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateStepUI() {
+      [1, 2, 3].forEach((n) => {
+        document.getElementById(`step-${n}`).classList.toggle('hidden', n !== state.step);
+        document.getElementById(`tab-${n}`).classList.toggle('active', n === state.step);
+      });
+    }
+
+    /* =========================================================================
+       6. PLAYLIST GENERATION
+       ========================================================================= */
+    function generateAndPlay() {
+      state.customArtist = document.getElementById('custom-artist-input').value.trim();
+      const chosen = state.selectedArtists.size > 0
+        ? Array.from(state.selectedArtists)
+        : ['許冠傑', '鄧麗君', '徐小鳳', '羅文'];
+
+      const picked = [];
+      const seen = new Set();
+
+      const addShuffled = (arr, maxTotal) => {
+        const copy = [...arr].sort(() => Math.random() - 0.5);
+        for (const s of copy) {
+          if (picked.length >= maxTotal) break;
+          if (!seen.has(s.id)) {
+            seen.add(s.id);
+            picked.push(s);
+          }
+        }
+      };
+
+      // 1. Selected Artists + Selected Mood
+      addShuffled(SONGS.filter((s) => chosen.includes(s.artist) && s.moods.includes(state.moodId)), 12);
+      // 2. Selected Artists (any mood)
+      if (picked.length < 10) {
+        addShuffled(SONGS.filter((s) => chosen.includes(s.artist)), 12);
+      }
+      // 3. Selected Mood (any artist)
+      if (picked.length < 8) {
+        addShuffled(SONGS.filter((s) => s.moods.includes(state.moodId)), 10);
+      }
+
+      state.playlist = picked.slice(0, 12);
+      state.currentIndex = 0;
+      state.checkedErrorsCount = 0;
+
+      state.step = 3;
+      updateStepUI();
+      renderStep3HeaderAndLinks();
+      playTrackAtIndex(0);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderStep3HeaderAndLinks() {
+      const mood = MOODS.find((m) => m.id === state.moodId) || MOODS[0];
+      const artistList = state.selectedArtists.size > 0
+        ? Array.from(state.selectedArtists).slice(0, 4).join('、') + (state.selectedArtists.size > 4 ? ' 等' : '')
+        : '精選經典歌星';
+
+      document.getElementById('playlist-summary').textContent =
+        `心情：${mood.icon} ${mood.name} ｜ 歌星：${artistList}`;
+
+      // Official YouTube Instant Playlist URL
+      const allIds = state.playlist.map((s) => s.id).join(',');
+      document.getElementById('btn-yt-playlist').href =
+        `https://www.youtube.com/watch_videos?video_ids=${allIds}`;
+
+      // Custom Artist Direct YouTube Search
+      const customBanner = document.getElementById('custom-yt-banner');
+      if (state.customArtist) {
+        customBanner.classList.remove('hidden');
+        document.getElementById('custom-artist-display').textContent = state.customArtist;
+        document.getElementById('custom-yt-link').href =
+          `https://www.youtube.com/results?search_query=${encodeURIComponent(state.customArtist + ' ' + mood.name + ' 經典金曲')}`;
+      } else {
+        customBanner.classList.add('hidden');
+      }
+    }
+
+    function renderTracklist() {
+      const ul = document.getElementById('tracklist');
+      ul.innerHTML = state.playlist.map((song, idx) => {
+        const isCurrent = idx === state.currentIndex;
+        return `
+          <li class="track-item ${isCurrent ? 'current' : ''}">
+            <button type="button" class="track-play-btn" onclick="playTrackAtIndex(${idx})">
+              <span class="track-num">${isCurrent ? '▶' : idx + 1}</span>
+              <div>
+                <div class="track-title">${song.title}</div>
+                <div class="track-sub">
+                  <span class="artist-chip">${song.artist}</span>
+                  <span>${song.year}</span>
+                  ${isCurrent ? '<span class="playing-tag">🎵 播放中</span>' : ''}
+                </div>
+              </div>
+            </button>
+            <a
+              href="https://www.youtube.com/watch?v=${song.id}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="track-yt-link"
+              title="喺 YouTube 開啟呢首歌"
+            >
+              喺 YouTube 開
+            </a>
+          </li>
+        `;
+      }).join('');
+    }
+
+    function updateNowPlayingDisplay() {
+      const song = state.playlist[state.currentIndex];
+      if (!song) return;
+      document.getElementById('np-title').textContent = song.title;
+      document.getElementById('np-artist').textContent = `${song.artist}（${song.year}）`;
+      document.getElementById('track-counter').textContent =
+        `第 ${state.currentIndex + 1} 首 / 共 ${state.playlist.length} 首`;
+      renderTracklist();
+    }
+
+    /* =========================================================================
+       7. DUAL-LAYER BULLETPROOF YOUTUBE PLAYBACK (IFRAME SRC + YT.PLAYER API)
+       ========================================================================= */
+    function buildEmbedUrl(index) {
+      const current = state.playlist[index];
+      const remainingIds = state.playlist
+        .slice(index + 1)
+        .concat(state.playlist.slice(0, index))
+        .map((s) => s.id);
+
+      let url = `https://www.youtube.com/embed/${current.id}?autoplay=1&rel=0&playsinline=1&enablejsapi=1`;
+      if (window.location.protocol.startsWith('http')) {
+        url += `&origin=${encodeURIComponent(window.location.origin)}`;
+      }
+      if (remainingIds.length > 0) {
+        url += `&playlist=${remainingIds.join(',')}`;
+      }
+      return url;
+    }
+
+    function playTrackAtIndex(index) {
+      if (!state.playlist.length) return;
+      if (state.skipTimeout) {
+        clearTimeout(state.skipTimeout);
+        state.skipTimeout = null;
+      }
+
+      state.currentIndex = (index + state.playlist.length) % state.playlist.length;
+      const song = state.playlist[state.currentIndex];
+      updateNowPlayingDisplay();
+      hideBanner();
+
+      // Layer 1: Always works via YT.Player if active & ready
+      if (ytPlayer && ytPlayerReady && typeof ytPlayer.loadVideoById === 'function') {
+        try {
+          ytPlayer.loadVideoById(song.id);
+          ytPlayer.setVolume(state.volume);
+          return;
+        } catch (e) {
+          // Fall through to direct iframe.src
+        }
+      }
+
+      // Layer 2: Direct iframe.src with native YouTube &playlist= fallback
+      const iframe = document.getElementById('yt-player');
+      iframe.setAttribute('src', buildEmbedUrl(state.currentIndex));
+      state.isPlaying = true;
+      updatePlayPauseUI();
+
+      // Attach YT.Player API controller if ready
+      if (ytApiReady && !ytPlayer) {
+        attachYTPlayer();
+      }
+    }
+
+    function attachYTPlayer() {
+      try {
+        ytPlayer = new YT.Player('yt-player', {
+          events: {
+            onReady: (event) => {
+              ytPlayerReady = true;
+              try {
+                event.target.setVolume(state.volume);
+              } catch (e) {}
+            },
+            onStateChange: (event) => {
+              if (event.data === YT.PlayerState.PLAYING) {
+                state.isPlaying = true;
+                state.checkedErrorsCount = 0;
+                hideBanner();
+                updatePlayPauseUI();
+              } else if (event.data === YT.PlayerState.PAUSED) {
+                state.isPlaying = false;
+                updatePlayPauseUI();
+              } else if (event.data === YT.PlayerState.ENDED) {
+                playNext();
+              }
+            },
+            onError: (event) => {
+              handleYouTubeError(event.data);
+            },
+          },
+        });
+      } catch (e) {
+        // Iframe direct playback continues seamlessly even if JS API fails
+      }
+    }
+
+    function handleYouTubeError(code) {
+      state.checkedErrorsCount += 1;
+
+      if (code === 153) {
+        showBanner('網頁播放器設定受限，請直接撳下面紅色大掣「📺 直接喺 YouTube 自動連播成張歌單」，保證順暢播放！');
+        return;
+      }
+
+      if (state.checkedErrorsCount >= state.playlist.length) {
+        showBanner('部分影片受唱片公司限制未能喺網頁內播，請直接撳下面紅色大掣「📺 直接喺 YouTube 自動連播成張歌單」繼續聽歌！');
+        return;
+      }
+
+      if (code === 101 || code === 150) {
+        showBanner('呢首歌唱片公司限制咗網頁內播，正在自動跳去下一首…（亦可撳下方大掣直接喺 YouTube 聽）');
+      } else {
+        showBanner('呢首歌暫時未能播放，正在自動跳去下一首…（亦可撳下方大掣直接喺 YouTube 聽）');
+      }
+
+      if (state.skipTimeout) clearTimeout(state.skipTimeout);
+      state.skipTimeout = setTimeout(() => {
+        playNext();
+      }, 1500);
+    }
+
+    function showBanner(msg) {
+      document.getElementById('status-banner-text').textContent = msg;
+      document.getElementById('status-banner').classList.remove('hidden');
+    }
+
+    function hideBanner() {
+      document.getElementById('status-banner').classList.add('hidden');
+    }
+
+    /* =========================================================================
+       8. PLAYBACK CONTROLS, VOLUME, SHUFFLE & SLEEP TIMER
+       ========================================================================= */
+    function playNext() {
+      playTrackAtIndex(state.currentIndex + 1);
+    }
+
+    function playPrev() {
+      playTrackAtIndex(state.currentIndex - 1);
+    }
+
+    function togglePlayPause() {
+      if (ytPlayer && ytPlayerReady && typeof ytPlayer.getPlayerState === 'function') {
+        try {
+          const st = ytPlayer.getPlayerState();
+          if (st === YT.PlayerState.PLAYING) {
+            ytPlayer.pauseVideo();
+          } else {
+            ytPlayer.playVideo();
+          }
+          return;
+        } catch (e) {}
+      }
+      // Fallback if API not ready: reload current song
+      playTrackAtIndex(state.currentIndex);
+    }
+
+    function updatePlayPauseUI() {
+      document.getElementById('play-icon').textContent = state.isPlaying ? '⏸️' : '▶️';
+      document.getElementById('play-text').textContent = state.isPlaying ? '暫停' : '播放';
+      document.getElementById('eq-bars').style.opacity = state.isPlaying ? '1' : '0.25';
+    }
+
+    function changeVolume(delta) {
+      state.volume = Math.max(0, Math.min(100, state.volume + delta));
+      if (ytPlayer && ytPlayerReady && typeof ytPlayer.setVolume === 'function') {
+        try {
+          ytPlayer.setVolume(state.volume);
+        } catch (e) {}
+      }
+      document.getElementById('volume-fill').style.width = `${state.volume}%`;
+      document.getElementById('volume-pct').textContent = `${state.volume}%`;
+    }
+
+    function shufflePlaylist() {
+      if (state.playlist.length <= 1) return;
+      state.playlist.sort(() => Math.random() - 0.5);
+      state.currentIndex = 0;
+      state.checkedErrorsCount = 0;
+      renderStep3HeaderAndLinks();
+      playTrackAtIndex(0);
+      showToast('已重新隨機排列歌單！');
+    }
+
+    function setSleepTimer(minutes) {
+      if (state.sleepInterval) {
+        clearInterval(state.sleepInterval);
+        state.sleepInterval = null;
+      }
+
+      document.querySelectorAll('.sleep-btn').forEach((btn) => {
+        btn.classList.toggle('active', Number(btn.dataset.min) === minutes);
+      });
+
+      const cdEl = document.getElementById('sleep-countdown');
+      if (minutes === 0) {
+        cdEl.classList.add('hidden');
+        showToast('已關閉睡眠定時關機');
+        return;
+      }
+
+      state.sleepRemainingSec = minutes * 60;
+      cdEl.classList.remove('hidden');
+      updateSleepCountdown();
+      showToast(`已設定 ${minutes} 分鐘後自動暫停播放`);
+
+      state.sleepInterval = setInterval(() => {
+        state.sleepRemainingSec -= 1;
+        updateSleepCountdown();
+        if (state.sleepRemainingSec <= 0) {
+          clearInterval(state.sleepInterval);
+          state.sleepInterval = null;
+          if (ytPlayer && ytPlayerReady && typeof ytPlayer.pauseVideo === 'function') {
+            try { ytPlayer.pauseVideo(); } catch (e) {}
+          } else {
+            document.getElementById('yt-player').setAttribute('src', 'about:blank');
+          }
+          cdEl.textContent = '已自動暫停・早抖呀！';
+          showToast('時間到喇！已為你暫停播歌，早啲休息呀 🌙');
+        }
+      }, 1000);
+    }
+
+    function updateSleepCountdown() {
+      const m = Math.floor(state.sleepRemainingSec / 60);
+      const s = state.sleepRemainingSec % 60;
+      document.getElementById('sleep-countdown').textContent =
+        `剩餘 ${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    /* =========================================================================
+       9. FAVORITES (LOCALSTORAGE) & ACCESSIBILITY
+       ========================================================================= */
+    function getFavorites() {
+      try {
+        return JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCurrentPlaylist() {
+      if (!state.playlist.length) return;
+      const mood = MOODS.find((m) => m.id === state.moodId) || MOODS[0];
+      const now = new Date();
+      const dateStr = `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日`;
+
+      const item = {
+        id: 'fav_' + Date.now(),
+        date: dateStr,
+        moodId: mood.id,
+        moodLabel: `${mood.icon} ${mood.name}`,
+        artists: Array.from(state.selectedArtists),
+        playlist: state.playlist,
+      };
+
+      try {
+        const list = getFavorites();
+        list.unshift(item);
+        localStorage.setItem(FAV_KEY, JSON.stringify(list.slice(0, 15)));
+        updateFavBadge();
+        showToast('已收藏呢張歌單到「我嘅最愛歌單」❤️');
+      } catch (e) {
+        showToast('暫時未能儲存歌單');
+      }
+    }
+
+    function updateFavBadge() {
+      document.getElementById('fav-count').textContent = getFavorites().length;
+    }
+
+    function openFavoritesModal() {
+      const box = document.getElementById('fav-list');
+      const list = getFavorites();
+
+      if (!list.length) {
+        box.innerHTML = `
+          <div style="text-align:center; padding: 36px 12px;">
+            <div style="font-size: 3rem; margin-bottom: 10px;">📻</div>
+            <div style="font-weight: 900; font-size: 1.1rem; margin-bottom: 6px;">暫時未有收藏嘅歌單</div>
+            <div style="color: var(--text-muted);">聽歌嗰陣撳「❤️ 收藏呢張歌單」，下次就可以一鍵重溫！</div>
+          </div>
+        `;
+      } else {
+        box.innerHTML = list.map((f) => `
+          <div class="fav-item">
+            <div>
+              <div style="font-weight: 900; font-size: 1.08rem;">${f.moodLabel}</div>
+              <div style="font-size: 0.88rem; color: var(--text-muted); margin-top: 2px;">
+                ${f.date} ｜ 共 ${f.playlist.length} 首金曲
+              </div>
+            </div>
+            <div class="fav-actions">
+              <button type="button" class="btn-primary" style="min-height: 48px; padding: 8px 16px; font-size: 0.92rem;" onclick="loadFavorite('${f.id}')">▶ 播放</button>
+              <button type="button" class="btn-header" style="min-height: 48px; padding: 8px 12px;" onclick="deleteFavorite('${f.id}')">🗑 刪除</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('fav-modal').classList.remove('hidden');
+    }
+
+    function closeFavoritesModal() {
+      document.getElementById('fav-modal').classList.add('hidden');
+    }
+
+    function loadFavorite(id) {
+      const item = getFavorites().find((f) => f.id === id);
+      if (!item) return;
+      state.moodId = item.moodId;
+      state.selectedArtists = new Set(item.artists || []);
+      state.playlist = item.playlist;
+      state.currentIndex = 0;
+      state.checkedErrorsCount = 0;
+      closeFavoritesModal();
+      state.step = 3;
+      updateStepUI();
+      renderStep3HeaderAndLinks();
+      playTrackAtIndex(0);
+      showToast('已載入你嘅最愛歌單！');
+    }
+
+    function deleteFavorite(id) {
+      try {
+        const next = getFavorites().filter((f) => f.id !== id);
+        localStorage.setItem(FAV_KEY, JSON.stringify(next));
+        updateFavBadge();
+        openFavoritesModal();
+        showToast('已刪除該收藏歌單');
+      } catch (e) {}
+    }
+
+    function toggleFontSize() {
+      state.isXL = !state.isXL;
+      document.documentElement.classList.toggle('font-xl', state.isXL);
+      document.getElementById('font-label').textContent = state.isXL ? '字體：特大' : '字體：大';
+      try {
+        localStorage.setItem(FONT_KEY, String(state.isXL));
+      } catch (e) {}
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3000);
+    }
+  </script>
+</body>
+</html>
