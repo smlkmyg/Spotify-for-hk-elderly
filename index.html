@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <!-- 防止 YouTube 嵌入式播放器出現 Error 153 -->
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>老友記金曲點播台 — 香港經典金曲自動播放</title>
+  <meta name="description" content="專為香港老友記設計：揀今日心情、揀心水經典歌星，一按自動生成 YouTube 懷舊金曲歌單並自動連播。特大字體、Apple Music 清晰高對比介面。" />
+
+  <!-- ==================== iOS WEB APP & PWA META ==================== -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="老友記金曲" />
+  <meta name="application-name" content="老友記金曲點播台" />
+  <meta name="theme-color" content="#FA243C" />
+  <meta name="msapplication-TileColor" content="#FA243C" />
+
+  <!-- ==================== FAVICON, WEB CLIP & MANIFEST ==================== -->
+  <link id="svg-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FF5E62'/%3E%3Cstop offset='50%25' stop-color='%23FA243C'/%3E%3Cstop offset='100%25' stop-color='%23C8132B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Ccircle cx='90' cy='90' r='64' fill='none' stroke='%23FFFFFF' stroke-opacity='0.24' stroke-width='4'/%3E%3Ccircle cx='90' cy='90' r='48' fill='none' stroke='%23FFFFFF' stroke-opacity='0.18' stroke-width='2.5'/%3E%3Cpath d='M118 46v62.5c-3.8-2.3-8.5-3.6-13.5-3.6-12.4 0-22.5 8.5-22.5 19s10.1 19 22.5 19 22.5-8.5 22.5-19V66l-46 11v41.5c-3.8-2.3-8.5-3.6-13.5-3.6-12.4 0-22.5 8.5-22.5 19s10.1 19 22.5 19 22.5-8.5 22.5-19V57l28-11z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+  <link id="shortcut-favicon" rel="shortcut icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23FA243C'/%3E%3Ccircle cx='90' cy='90' r='62' fill='none' stroke='%23FFFFFF' stroke-opacity='0.25' stroke-width='5'/%3E%3Cpath d='M118 46v62.5c-3.8-2.3-8.5-3.6-13.5-3.6-12.4 0-22.5 8.5-22.5 19s10.1 19 22.5 19 22.5-8.5 22.5-19V66l-46 11v41.5c-3.8-2.3-8.5-3.6-13.5-3.6-12.4 0-22.5 8.5-22.5 19s10.1 19 22.5 19 22.5-8.5 22.5-19V57l28-11z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+  <link id="apple-touch-icon" rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FF5E62'/%3E%3Cstop offset='50%25' stop-color='%23FA243C'/%3E%3Cstop offset='100%25' stop-color='%23C8132B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' fill='url(%23g)'/%3E%3Ccircle cx='90' cy='90' r='64' fill='none' stroke='%23FFFFFF' stroke-opacity='0.24' stroke-width='4'/%3E%3Cpath d='M118 46v62.5c-3.8-2.3-8.5-3.6-13.5-3.6-12.4 0-22.5 8.5-22.5 19s10.1 19 22.5 19 22.5-8.5 22.5-19V66l-46 11v41.5c-3.8-2.3-8.5-3.6-13.5-3.6-12.4 0-22.5 8.5-22.5 19s10.1 19 22.5 19 22.5-8.5 22.5-19V57l28-11z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+  <link id="pwa-manifest" rel="manifest" href="" />
+
+  <!-- ==================== OPEN GRAPH & TWITTER CARDS ==================== -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="zh_HK" />
+  <meta property="og:site_name" content="老友記金曲點播台" />
+  <meta property="og:title" content="老友記金曲點播台 — 香港經典金曲自動播放" />
+  <meta property="og:description" content="專為香港老友記設計：揀今日心情、揀心水經典歌星，一按自動生成 YouTube 懷舊金曲歌單並自動連播。特大字體、Apple Music 清晰高對比介面。" />
+  <meta property="og:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='630' viewBox='0 0 1200 630'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FFFFFF'/%3E%3Cstop offset='100%25' stop-color='%23FFF1F3'/%3E%3C/linearGradient%3E%3ClinearGradient id='icon' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FF5E62'/%3E%3Cstop offset='50%25' stop-color='%23FA243C'/%3E%3Cstop offset='100%25' stop-color='%23C8132B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='630' fill='url(%23bg)'/%3E%3Crect x='48' y='48' width='1104' height='534' rx='40' fill='%23FFFFFF' stroke='%23F0D8DC' stroke-width='3'/%3E%3Crect x='110' y='190' width='220' height='220' rx='52' fill='url(%23icon)'/%3E%3Ccircle cx='220' cy='300' r='78' fill='none' stroke='%23FFFFFF' stroke-opacity='0.24' stroke-width='5'/%3E%3Cpath d='M254 246v76c-4.6-2.8-10.3-4.4-16.4-4.4-15.1 0-27.4 10.3-27.4 23s12.3 23 27.4 23 27.4-10.3 27.4-23v-70l-56 13.5v50.5c-4.6-2.8-10.3-4.4-16.4-4.4-15.1 0-27.4 10.3-27.4 23s12.3 23 27.4 23 27.4-10.3 27.4-23v-77l34-13.2z' fill='%23FFFFFF'/%3E%3Ctext x='385' y='265' font-family='-apple-system,PingFang HK,Noto Sans TC,sans-serif' font-size='74' font-weight='900' fill='%231D1D1F'%3E%E8%80%81%E5%8F%8B%E8%A8%98%E9%87%91%E6%9B%B2%E9%BB%9E%E6%92%AD%E5%8F%B0%3C/text%3E%3Ctext x='385' y='340' font-family='-apple-system,PingFang HK,Noto Sans TC,sans-serif' font-size='36' font-weight='700' fill='%23FA243C'%3E%E6%8F%80%E5%BF%83%E6%83%85%E3%83%BB%E6%8F%80%E6%AD%8C%E6%98%9F%E3%83%BB%E5%8D%B3%E6%92%AD%E9%A6%99%E6%B8%AF%E7%B6%93%E5%85%B8%E9%87%91%E6%9B%B2%3C/text%3E%3Crect x='385' y='385' width='450' height='62' rx='31' fill='%23FA243C'/%3E%3Ctext x='610' y='427' text-anchor='middle' font-family='-apple-system,PingFang HK,Noto Sans TC,sans-serif' font-size='28' font-weight='800' fill='%23FFFFFF'%3E%E7%89%B9%E5%A4%A7%E5%AD%97%E9%AB%94%E3%83%BBYouTube %E8%87%AA%E5%8B%95%E9%80%A3%E6%92%AD%3C/text%3E%3C/svg%3E" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/svg+xml" />
+  <meta property="og:image:alt" content="老友記金曲點播台預覽圖" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="老友記金曲點播台 — 香港經典金曲自動播放" />
+  <meta name="twitter:description" content="專為香港老友記設計：揀今日心情、揀心水經典歌星，一按自動生成 YouTube 懷舊金曲歌單並自動連播。" />
+  <meta name="twitter:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='630' viewBox='0 0 1200 630'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FFFFFF'/%3E%3Cstop offset='100%25' stop-color='%23FFF1F3'/%3E%3C/linearGradient%3E%3ClinearGradient id='icon' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FF5E62'/%3E%3Cstop offset='50%25' stop-color='%23FA243C'/%3E%3Cstop offset='100%25' stop-color='%23C8132B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='630' fill='url(%23bg)'/%3E%3Crect x='48' y='48' width='1104' height='534' rx='40' fill='%23FFFFFF' stroke='%23F0D8DC' stroke-width='3'/%3E%3Crect x='110' y='190' width='220' height='220' rx='52' fill='url(%23icon)'/%3E%3Ccircle cx='220' cy='300' r='78' fill='none' stroke='%23FFFFFF' stroke-opacity='0.24' stroke-width='5'/%3E%3Cpath d='M254 246v76c-4.6-2.8-10.3-4.4-16.4-4.4-15.1 0-27.4 10.3-27.4 23s12.3 23 27.4 23 27.4-10.3 27.4-23v-70l-56 13.5v50.5c-4.6-2.8-10.3-4.4-16.4-4.4-15.1 0-27.4 10.3-27.4 23s12.3 23 27.4 23 27.4-10.3 27.4-23v-77l34-13.2z' fill='%23FFFFFF'/%3E%3Ctext x='385' y='265' font-family='-apple-system,PingFang HK,Noto Sans TC,sans-serif' font-size='74' font-weight='900' fill='%231D1D1F'%3E%E8%80%81%E5%8F%8B%E8%A8%98%E9%87%91%E6%9B%B2%E9%BB%9E%E6%92%AD%E5%8F%B0%3C/text%3E%3Ctext x='385' y='340' font-family='-apple-system,PingFang HK,Noto Sans TC,sans-serif' font-size='36' font-weight='700' fill='%23FA243C'%3E%E6%8F%80%E5%BF%83%E6%83%85%E3%83%BB%E6%8F%80%E6%AD%8C%E6%98%9F%E3%83%BB%E5%8D%B3%E6%92%AD%E9%A6%99%E6%B8%AF%E7%B6%93%E5%85%B8%E9%87%91%E6%9B%B2%3C/text%3E%3Crect x='385' y='385' width='450' height='62' rx='31' fill='%23FA243C'/%3E%3Ctext x='610' y='427' text-anchor='middle' font-family='-apple-system,PingFang HK,Noto Sans TC,sans-serif' font-size='28' font-weight='800' fill='%23FFFFFF'%3E%E7%89%B9%E5%A4%A7%E5%AD%97%E9%AB%94%E3%83%BBYouTube %E8%87%AA%E5%8B%95%E9%80%A3%E6%92%AD%3C/text%3E%3C/svg%3E" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'am-red': '#FA243C',
+            'am-red-hover': '#D6192E',
+            'am-surface': '#F5F5F7',
+            'am-ink': '#1D1D1F',
+            'am-sub': '#515154',
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"PingFang HK"', '"Noto Sans TC"', '"Microsoft JhengHei"', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --am-red: #FA243C;
+      --am-red-hover: #D6192E;
+      --am-surface: #F5F5F7;
+      --am-ink: #1D1D1F;
+      --am-sub: #515154;
+      --am-border: rgba(0, 0, 0, 0.08);
+    }
+
+    html, body {
+      overflow-x: hidden;
+      background-color: #FFFFFF;
+      color: var(--am-ink);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Elderly Extra-Large Font Mode */
+    html.font-xl {
+      font-size: 19px;
+    }
+    @media (max-width: 420px) {
+      html.font-xl {
+        font-size: 17.5px;
+      }
+    }
+
+    /* Frosted Glass Bars */
+    .frosted-bar {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    /* Sticky Bottom Action Bar with iOS Safe Area */
+    .sticky-bottom-bar {
+      padding-bottom: calc(0.875rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Circular Artist Avatar Rings */
+    .artist-ring-default {
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.06);
+    }
+    .artist-ring-selected {
+      box-shadow: 0 8px 20px rgba(250, 36, 60, 0.28), 0 0 0 3.5px #FA243C;
+    }
+
+    /* Apple Music Equalizer Animation */
+    @keyframes eqBounce {
+      0%, 100% { transform: scaleY(0.32); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-bar {
+      width: 3.5px;
+      border-radius: 999px;
+      background-color: #FA243C;
+      transform-origin: bottom;
+      animation: eqBounce 0.85s ease-in-out infinite;
+    }
+    .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+    .eq-paused .eq-bar {
+      animation: none;
+      transform: scaleY(0.35);
+    }
+
+    /* Volume Slider Apple Music Styling */
+    input[type="range"].am-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 999px;
+      background: #E5E5EA;
+      outline: none;
+    }
+    input[type="range"].am-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 2.5px solid #FA243C;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+    }
+    input[type="range"].am-slider::-moz-range-thumb {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 2.5px solid #FA243C;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+    }
+
+    /* Accessible Focus Ring */
+    button:focus-visible, a:focus-visible, input:focus-visible {
+      outline: 3px solid #FA243C;
+      outline-offset: 2px;
+    }
+
+    /* Smooth Toast Animation */
+    @keyframes toastIn {
+      from { opacity: 0; transform: translate(-50%, 16px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-animate {
+      animation: toastIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="font-sans bg-white text-am-ink min-h-screen flex flex-col">
+
+  <!-- ==================== STICKY FROSTED HEADER ==================== -->
+  <header class="sticky top-0 z-40 frosted-bar border-b border-black/[0.08]">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand -->
+      <button type="button" onclick="goToStep(1)" class="flex items-center gap-3 text-left rounded-2xl py-1 pr-2 hover:opacity-90 transition-opacity">
+        <div class="w-11 h-11 rounded-[13px] bg-gradient-to-br from-[#FF5E62] via-[#FA243C] to-[#C8132B] flex items-center justify-center shadow-md shrink-0">
+          <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="text-lg sm:text-xl font-black tracking-tight text-am-ink leading-tight">老友記金曲點播台</div>
+          <div class="text-xs font-semibold text-am-sub">香港經典金曲・一按自動連播</div>
+        </div>
+      </button>
+
+      <!-- Right Actions: Font Size Segmented Switch + Favorites -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Segmented Font Switcher -->
+        <div class="inline-flex items-center bg-am-surface p-1 rounded-full border border-black/[0.08]" role="group" aria-label="字體大小切換">
+          <button
+            id="btn-font-normal"
+            type="button"
+            onclick="setFontSize(false)"
+            class="min-h-[40px] px-3 sm:px-3.5 rounded-full text-sm font-bold transition-all bg-white text-am-ink shadow-sm"
+          >字體：大</button>
+          <button
+            id="btn-font-xl"
+            type="button"
+            onclick="setFontSize(true)"
+            class="min-h-[40px] px-3 sm:px-3.5 rounded-full text-sm font-bold transition-all text-am-sub hover:text-am-ink"
+          >特大</button>
+        </div>
+
+        <!-- Favorites Button -->
+        <button
+          type="button"
+          onclick="openFavoritesModal()"
+          class="min-h-[48px] px-3.5 sm:px-4 rounded-full bg-am-surface hover:bg-[#EBEBF0] border border-black/[0.08] flex items-center gap-2 font-bold text-sm sm:text-base text-am-ink transition-colors"
+        >
+          <span class="text-am-red text-lg leading-none" aria-hidden="true">❤️</span>
+          <span class="hidden sm:inline">我的最愛</span>
+          <span id="fav-count-badge" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-am-red text-white text-xs font-black">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Apple Music Segmented 3-Step Navigation Bar -->
+    <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 pb-3">
+      <nav class="grid grid-cols-3 gap-1.5 bg-am-surface p-1.5 rounded-2xl border border-black/[0.06]" aria-label="點歌步驟">
+        <button id="step-tab-1" type="button" onclick="goToStep(1)" class="min-h-[48px] rounded-xl font-extrabold text-sm sm:text-base transition-all flex items-center justify-center gap-1.5">
+          <span>1. 揀心情</span>
+        </button>
+        <button id="step-tab-2" type="button" onclick="goToStep(2)" class="min-h-[48px] rounded-xl font-extrabold text-sm sm:text-base transition-all flex items-center justify-center gap-1.5">
+          <span>2. 揀歌星</span>
+        </button>
+        <button id="step-tab-3" type="button" onclick="goToStep(3)" class="min-h-[48px] rounded-xl font-extrabold text-sm sm:text-base transition-all flex items-center justify-center gap-1.5">
+          <span>3. 聽金曲</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 w-full max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 pt-6 sm:pt-8">
+
+    <!-- ==================== STEP 1: MOOD SELECTION ==================== -->
+    <section id="step-1" class="pb-16">
+      <div class="mb-6">
+        <span class="inline-block px-3 py-1 rounded-full bg-[#FA243C]/10 text-am-red text-xs font-extrabold tracking-wide mb-2">第一步</span>
+        <h1 class="text-2xl sm:text-3xl font-black text-am-ink tracking-tight">老友記，你今日心情點呀？</h1>
+        <p class="text-am-sub text-base sm:text-lg mt-1.5 font-medium">撳一個最啱你而家心情嘅方塊，我幫你安排靚歌！</p>
+      </div>
+
+      <div id="mood-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <!-- Populated by renderMoods() -->
+      </div>
+    </section>
+
+    <!-- ==================== STEP 2: ARTIST SELECTION ==================== -->
+    <section id="step-2" class="hidden pb-36">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="inline-block px-3 py-1 rounded-full bg-[#FA243C]/10 text-am-red text-xs font-extrabold tracking-wide">第二步</span>
+            <span id="step2-mood-pill" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-am-surface border border-black/[0.08] text-am-ink text-xs font-bold"></span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-black text-am-ink tracking-tight">揀你最鍾意嘅經典歌星</h2>
+          <p class="text-am-sub text-base sm:text-lg mt-1 font-medium">可以揀 1 位或者多位，歌單<strong>只會播你揀咗嘅歌星</strong>。</p>
+        </div>
+
+        <!-- Select All / Clear Buttons -->
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button type="button" onclick="selectAllArtists()" class="min-h-[48px] px-5 rounded-full bg-am-surface hover:bg-[#EBEBF0] border border-black/[0.08] font-bold text-sm sm:text-base text-am-ink transition-colors">
+            全選 (12位)
+          </button>
+          <button type="button" onclick="clearAllArtists()" class="min-h-[48px] px-5 rounded-full bg-white hover:bg-am-surface border border-black/[0.12] font-bold text-sm sm:text-base text-am-sub transition-colors">
+            清除
+          </button>
+        </div>
+      </div>
+
+      <!-- 12 Classic HK Artists Face Portrait Grid -->
+      <div id="artist-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5 sm:gap-5">
+        <!-- Populated by renderArtists() -->
+      </div>
+
+      <!-- Optional Custom Artist Input -->
+      <div class="mt-7 p-5 sm:p-6 rounded-3xl bg-am-surface border border-black/[0.08]">
+        <label for="custom-artist-input" class="block text-base sm:text-lg font-extrabold text-am-ink mb-2">
+          仲有冇其他心水歌星？（可選填，例如：鄭少秋、甄妮）
+        </label>
+        <input
+          id="custom-artist-input"
+          type="text"
+          placeholder="輸入歌星名，例如：鄭少秋、甄妮、關正傑..."
+          class="w-full min-h-[52px] px-4 py-3 rounded-2xl bg-white border border-black/[0.14] text-base sm:text-lg font-semibold text-am-ink placeholder:text-gray-400 focus:border-am-red transition-colors"
+        />
+        <p class="text-xs sm:text-sm text-am-sub mt-2">
+          提示：如果你淨係填呢度而冇揀上面 12 位歌星，我會直接為你準備專屬嘅 YouTube 播歌大掣。
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 3: PLAYER & UP NEXT ==================== -->
+    <section id="step-3" class="hidden pb-16">
+      <!-- Top Summary Header -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span id="player-mood-badge" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#FA243C]/10 text-am-red text-xs font-extrabold"></span>
+            <span id="player-strict-badge" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-extrabold">✓ 只限已選歌星</span>
+          </div>
+          <h2 id="player-playlist-title" class="text-2xl sm:text-3xl font-black text-am-ink tracking-tight">為你點播的經典金曲</h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onclick="saveCurrentPlaylistToFavorites()"
+            class="min-h-[48px] px-5 rounded-full bg-am-surface hover:bg-[#EBEBF0] border border-black/[0.08] font-extrabold text-sm sm:text-base text-am-ink flex items-center gap-2 transition-colors"
+          >
+            <span class="text-am-red" aria-hidden="true">❤️</span>
+            <span>收藏歌單</span>
+          </button>
+          <button
+            type="button"
+            onclick="goToStep(2)"
+            class="min-h-[48px] px-5 rounded-full bg-white hover:bg-am-surface border border-black/[0.12] font-bold text-sm sm:text-base text-am-sub transition-colors"
+          >
+            更改歌星
+          </button>
+        </div>
+      </div>
+
+      <!-- Dedicated Custom-Artist-Only View (Shown when 0 preset artists selected & custom input provided) -->
+      <div id="custom-only-panel" class="hidden rounded-3xl bg-am-surface border border-black/[0.08] p-6 sm:p-10 text-center max-w-2xl mx-auto">
+        <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-[#FF5E62] to-[#FA243C] text-white flex items-center justify-center text-4xl shadow-lg mb-5">🎤</div>
+        <h3 id="custom-only-title" class="text-2xl sm:text-3xl font-black text-am-ink mb-2">專屬歌星點播</h3>
+        <p id="custom-only-desc" class="text-am-sub text-base sm:text-lg mb-7">
+          你揀咗自填歌星，我哋絕對唔會亂塞其他歌星入去！撳下面個紅色大掣，即刻喺 YouTube 聽佢嘅經典金曲。
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <a
+            id="custom-only-yt-btn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto min-h-[56px] px-7 rounded-full bg-am-red hover:bg-am-red-hover text-white font-black text-lg flex items-center justify-center gap-2.5 shadow-lg transition-all"
+          >
+            <span>📺 喺 YouTube 播佢嘅經典金曲</span>
+          </a>
+          <button
+            type="button"
+            onclick="goToStep(2)"
+            class="w-full sm:w-auto min-h-[56px] px-6 rounded-full bg-white hover:bg-gray-100 border border-black/[0.12] text-am-ink font-extrabold text-base transition-colors"
+          >
+            ← 返回加揀其他歌星
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Two-Column Apple Music Player Layout -->
+      <div id="standard-player-layout" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+        <!-- LEFT COLUMN (7 cols): Video Stage + Controls -->
+        <div class="lg:col-span-7 space-y-5">
+          <!-- 16:9 YouTube Player Stage -->
+          <div class="rounded-3xl overflow-hidden bg-black shadow-xl border border-black/[0.08] relative">
+            <div class="aspect-video w-full relative bg-black">
+              <div id="yt-player-mount" class="w-full h-full"></div>
+              <!-- Error / Fallback Overlay Banner -->
+              <div id="player-notice-banner" class="hidden absolute inset-x-3 bottom-3 z-20 rounded-2xl bg-black/85 text-white px-4 py-3 text-sm sm:text-base font-bold backdrop-blur-md border border-white/15">
+                <span id="player-notice-text"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Now Playing Info & Transport Controls Card -->
+          <div class="rounded-3xl bg-am-surface border border-black/[0.08] p-5 sm:p-6 space-y-5">
+            <!-- Current Song Info -->
+            <div class="flex items-center gap-4">
+              <div id="now-playing-avatar" class="w-16 h-16 rounded-full overflow-hidden border-2 border-white shadow-md shrink-0 bg-white"></div>
+              <div class="min-w-0 flex-1">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-am-red mb-0.5">現正播放</div>
+                <div id="now-playing-title" class="text-xl sm:text-2xl font-black text-am-ink truncate">—</div>
+                <div id="now-playing-artist" class="text-base font-bold text-am-sub truncate">—</div>
+              </div>
+              <span id="now-playing-counter" class="shrink-0 px-3 py-1 rounded-full bg-white border border-black/[0.08] text-sm font-extrabold text-am-sub">0 / 0</span>
+            </div>
+
+            <!-- Primary Circular Transport Buttons -->
+            <div class="flex items-center justify-center gap-5 sm:gap-7 py-1">
+              <button
+                type="button"
+                onclick="prevTrack()"
+                aria-label="上一首"
+                class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white hover:bg-gray-100 border border-black/[0.08] shadow-sm flex items-center justify-center text-am-ink active:scale-95 transition-all"
+              >
+                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/>
+                </svg>
+              </button>
+
+              <button
+                id="btn-play-pause"
+                type="button"
+                onclick="togglePlayPause()"
+                aria-label="播放或暫停"
+                class="w-20 h-20 sm:w-22 sm:h-22 rounded-full bg-am-red hover:bg-am-red-hover text-white shadow-lg shadow-[#FA243C]/30 flex items-center justify-center active:scale-95 transition-all"
+              >
+                <svg id="icon-play" class="w-10 h-10 ml-1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+                <svg id="icon-pause" class="w-10 h-10 hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                onclick="nextTrack()"
+                aria-label="下一首"
+                class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white hover:bg-gray-100 border border-black/[0.08] shadow-sm flex items-center justify-center text-am-ink active:scale-95 transition-all"
+              >
+                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Shuffle & Repeat-One Pills -->
+            <div class="grid grid-cols-2 gap-3">
+              <button
+                id="btn-shuffle"
+                type="button"
+                onclick="toggleShuffle()"
+                class="min-h-[48px] px-4 rounded-2xl bg-white hover:bg-gray-50 border border-black/[0.08] font-bold text-sm sm:text-base text-am-ink flex items-center justify-center gap-2 transition-all"
+              >
+                <span aria-hidden="true">🔀</span>
+                <span>隨機播放：關</span>
+              </button>
+              <button
+                id="btn-repeat"
+                type="button"
+                onclick="toggleRepeatOne()"
+                class="min-h-[48px] px-4 rounded-2xl bg-white hover:bg-gray-50 border border-black/[0.08] font-bold text-sm sm:text-base text-am-ink flex items-center justify-center gap-2 transition-all"
+              >
+                <span aria-hidden="true">🔂</span>
+                <span>單曲循環：關</span>
+              </button>
+            </div>
+
+            <!-- Elderly-Friendly Volume Control -->
+            <div class="pt-2 border-t border-black/[0.06]">
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="text-sm sm:text-base font-extrabold text-am-ink">🔊 音量控制</span>
+                <span id="volume-pct" class="text-sm sm:text-base font-black text-am-red">80%</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <button
+                  type="button"
+                  onclick="adjustVolume(-10)"
+                  class="min-h-[48px] px-3.5 sm:px-4 rounded-2xl bg-white hover:bg-gray-100 border border-black/[0.1] font-extrabold text-sm sm:text-base text-am-ink shrink-0 active:scale-95 transition-all"
+                >細聲啲 −</button>
+                <input
+                  id="volume-slider"
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="80"
+                  aria-label="音量滑桿"
+                  oninput="setVolume(this.value)"
+                  class="am-slider flex-1"
+                />
+                <button
+                  type="button"
+                  onclick="adjustVolume(10)"
+                  class="min-h-[48px] px-3.5 sm:px-4 rounded-2xl bg-white hover:bg-gray-100 border border-black/[0.1] font-extrabold text-sm sm:text-base text-am-ink shrink-0 active:scale-95 transition-all"
+                >大聲啲 +</button>
+              </div>
+            </div>
+
+            <!-- Sleep Timer -->
+            <div class="pt-3 border-t border-black/[0.06]">
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="text-sm sm:text-base font-extrabold text-am-ink">🌙 睡眠定時關機</span>
+                <span id="sleep-countdown" class="text-sm sm:text-base font-black text-am-sub">未開啟</span>
+              </div>
+              <div class="grid grid-cols-4 gap-2">
+                <button type="button" data-sleep="0" onclick="setSleepTimer(0)" class="sleep-pill min-h-[48px] rounded-xl font-bold text-sm transition-all bg-am-red text-white shadow-sm">關閉</button>
+                <button type="button" data-sleep="15" onclick="setSleepTimer(15)" class="sleep-pill min-h-[48px] rounded-xl font-bold text-sm transition-all bg-white text-am-ink border border-black/[0.08]">15分鐘</button>
+                <button type="button" data-sleep="30" onclick="setSleepTimer(30)" class="sleep-pill min-h-[48px] rounded-xl font-bold text-sm transition-all bg-white text-am-ink border border-black/[0.08]">30分鐘</button>
+                <button type="button" data-sleep="60" onclick="setSleepTimer(60)" class="sleep-pill min-h-[48px] rounded-xl font-bold text-sm transition-all bg-white text-am-ink border border-black/[0.08]">60分鐘</button>
+              </div>
+            </div>
+
+            <!-- Big Red Direct YouTube Auto-Playlist CTA -->
+            <div class="pt-3 border-t border-black/[0.06]">
+              <a
+                id="btn-open-yt-playlist"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full min-h-[56px] px-5 py-3.5 rounded-2xl bg-am-red hover:bg-am-red-hover text-white font-black text-base sm:text-lg flex items-center justify-center gap-2.5 shadow-lg shadow-[#FA243C]/25 transition-all"
+              >
+                <span>📺 直接喺 YouTube 自動連播成張歌單</span>
+              </a>
+              <p id="custom-artist-extra-link-wrap" class="hidden mt-2.5 text-center">
+                <a id="custom-artist-extra-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-extrabold text-am-red underline underline-offset-4"></a>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN (5 cols): Up Next Tracklist -->
+        <div class="lg:col-span-5">
+          <div class="rounded-3xl bg-am-surface border border-black/[0.08] p-4 sm:p-5">
+            <div class="flex items-center justify-between px-1 mb-3.5">
+              <h3 class="text-lg sm:text-xl font-black text-am-ink">接下來播放</h3>
+              <span id="queue-count-label" class="text-sm font-bold text-am-sub">0 首</span>
+            </div>
+            <div id="tracklist-container" class="space-y-2.5 max-h-[640px] overflow-y-auto pr-1">
+              <!-- Populated by renderTracklist() -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== STICKY BOTTOM CTA BAR (STEP 2 ONLY) ==================== -->
+  <div id="step2-bottom-bar" class="hidden fixed inset-x-0 bottom-0 z-40 frosted-bar border-t border-black/[0.1] shadow-[0_-8px_24px_rgba(0,0,0,0.06)]">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 pt-3.5 sticky-bottom-bar flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="text-base sm:text-lg font-extrabold text-am-ink">
+        已揀 <span id="selected-artist-count" class="text-am-red text-xl font-black">0</span> 位歌星
+      </div>
+      <button
+        type="button"
+        onclick="generateAndPlay()"
+        class="w-full sm:w-auto min-h-[54px] px-8 rounded-full bg-am-red hover:bg-am-red-hover text-white font-black text-lg shadow-lg shadow-[#FA243C]/30 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
+      >
+        <span>▶ 立即生成歌單並播歌</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== FAVORITES MODAL ==================== -->
+  <div id="favorites-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/45 backdrop-blur-sm p-0 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="fav-modal-title">
+    <div class="w-full sm:max-w-xl bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl border border-black/[0.08] max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b border-black/[0.08] flex items-center justify-between">
+        <h3 id="fav-modal-title" class="text-xl font-black text-am-ink">❤️ 我收藏嘅金曲歌單</h3>
+        <button type="button" onclick="closeFavoritesModal()" class="min-h-[44px] min-w-[44px] rounded-full bg-am-surface hover:bg-gray-200 font-black text-am-ink text-lg flex items-center justify-center" aria-label="關閉">✕</button>
+      </div>
+      <div id="favorites-list" class="p-5 overflow-y-auto space-y-3 flex-1">
+        <!-- Populated by renderFavoritesList() -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast-box" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 z-50 max-w-[90vw] px-5 py-3.5 rounded-2xl bg-[#1D1D1F] text-white font-bold text-sm sm:text-base shadow-2xl text-center"></div>
+
+  <!-- ==================== YOUTUBE IFRAME API ==================== -->
+  <script src="https://www.youtube.com/iframe_api"></script>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    /* =========================================================================
+       1. DATA: MOODS, 12 CLASSIC HK ARTISTS & 48 CURATED HK CLASSIC SONGS
+       ========================================================================= */
+    const MOODS = [
+      {
+        id: 'happy',
+        title: '開心暢快',
+        subtitle: '飲茶行街・精神爽利',
+        emoji: '😊',
+        gradient: 'from-[#FF8A00] via-[#FF5E3A] to-[#FF2A68]',
+        ytKeyword: '開心 經典粵語金曲',
+      },
+      {
+        id: 'nostalgic',
+        title: '懷舊思念',
+        subtitle: '細味當年情・黃金歲月',
+        emoji: '🎞️',
+        gradient: 'from-[#FA243C] via-[#D6192E] to-[#9E0B22]',
+        ytKeyword: '懷舊 經典金曲',
+      },
+      {
+        id: 'relaxed',
+        title: '輕鬆嘆茶',
+        subtitle: '慢慢嘆靚茶・舒舒服服',
+        emoji: '🍵',
+        gradient: 'from-[#10B981] via-[#059669] to-[#0F766E]',
+        ytKeyword: '輕鬆 抒情金曲',
+      },
+      {
+        id: 'energetic',
+        title: '振奮打氣',
+        subtitle: '醒神有活力・越聽越精神',
+        emoji: '⚡',
+        gradient: 'from-[#3B82F6] via-[#2563EB] to-[#4338CA]',
+        ytKeyword: '勵志 經典金曲',
+      },
+      {
+        id: 'peaceful',
+        title: '寧靜助眠',
+        subtitle: '柔柔慢歌・安神好訓覺',
+        emoji: '🌙',
+        gradient: 'from-[#7C3AED] via-[#6D28D9] to-[#4C1D95]',
+        ytKeyword: '柔情 慢歌 經典',
+      },
+      {
+        id: 'opera_festive',
+        title: '熱鬧聽大戲',
+        subtitle: '粵曲戲寶・鑼鼓生色',
+        emoji: '🎭',
+        gradient: 'from-[#DC2626] via-[#B91C1C] to-[#D97706]',
+        ytKeyword: '經典粵曲 戲寶',
+      },
+    ];
+
+    const ARTISTS = [
+      { id: 'sam',    name: '許冠傑', era: '歌神・鬼馬勵志',   deezerQ: ['許冠傑', 'Sam Hui'],       zhWiki: '許冠傑', enWiki: 'Sam_Hui' },
+      { id: 'teresa', name: '鄧麗君', era: '甜美溫柔・金曲天后', deezerQ: ['鄧麗君', 'Teresa Teng'],   zhWiki: '鄧麗君', enWiki: 'Teresa_Teng' },
+      { id: 'alan',   name: '譚詠麟', era: '校長・浪漫經典',   deezerQ: ['譚詠麟', 'Alan Tam'],      zhWiki: '譚詠麟', enWiki: 'Alan_Tam' },
+      { id: 'leslie', name: '張國榮', era: '哥哥・深情動感',   deezerQ: ['張國榮', 'Leslie Cheung'], zhWiki: '張國榮', enWiki: 'Leslie_Cheung' },
+      { id: 'paula',  name: '徐小鳳', era: '小鳳姐・醇厚磁性', deezerQ: ['徐小鳳', 'Paula Tsui'],    zhWiki: '徐小鳳', enWiki: 'Paula_Tsui' },
+      { id: 'roman',  name: '羅文',   era: '羅記・俠氣豪情',   deezerQ: ['羅文', 'Roman Tam'],       zhWiki: '羅文',   enWiki: 'Roman_Tam' },
+      { id: 'anita',  name: '梅艷芳', era: '梅姐・百變舞台',   deezerQ: ['梅艷芳', 'Anita Mui'],     zhWiki: '梅艷芳', enWiki: 'Anita_Mui' },
+      { id: 'lam',    name: '林子祥', era: '阿Lam・氣勢勁歌',  deezerQ: ['林子祥', 'George Lam'],    zhWiki: '林子祥', enWiki: 'George_Lam' },
+      { id: 'danny',  name: '陳百強', era: 'Danny・優雅浪漫',  deezerQ: ['陳百強', 'Danny Chan'],    zhWiki: '陳百強', enWiki: 'Danny_Chan' },
+      { id: 'sally',  name: '葉蒨文', era: '莎莉・瀟灑金曲',   deezerQ: ['葉蒨文', 'Sally Yeh'],     zhWiki: '葉蒨文', enWiki: 'Sally_Yeh' },
+      { id: 'beyond', name: 'Beyond', era: '搖滾勵志・家駒經典', deezerQ: ['黃家駒', 'Beyond'],        zhWiki: '黃家駒', enWiki: 'Wong_Ka_Kui' },
+      { id: 'opera',  name: '粵曲經典', era: '任白・紅線女・戲寶', deezerQ: ['白雪仙', '任劍輝'],        zhWiki: '白雪仙', enWiki: 'Bak_Sheut-sin' },
+    ];
+
+    // 48 Curated Classic Hong Kong Songs (4 per each of the 12 artists)
+    const SONGS = [
+      // 許冠傑 (sam)
+      { id: 'sam-1', artistId: 'sam', artist: '許冠傑', title: '浪子心聲', year: '1976', videoId: '7v068g2k8sU', moods: ['nostalgic', 'relaxed', 'peaceful'] },
+      { id: 'sam-2', artistId: 'sam', artist: '許冠傑', title: '鐵塔凌雲', year: '1972', videoId: 'b7e4zJ9wX1k', moods: ['nostalgic', 'peaceful'] },
+      { id: 'sam-3', artistId: 'sam', artist: '許冠傑', title: '半斤八兩', year: '1976', videoId: 'v8xX4P2v7zM', moods: ['happy', 'energetic'] },
+      { id: 'sam-4', artistId: 'sam', artist: '許冠傑', title: '雙星情歌', year: '1974', videoId: '3T0k6r6P0mE', moods: ['relaxed', 'peaceful', 'nostalgic'] },
+
+      // 鄧麗君 (teresa)
+      { id: 'teresa-1', artistId: 'teresa', artist: '鄧麗君', title: '月亮代表我的心', year: '1977', videoId: 'bv_cEeDlop0', moods: ['peaceful', 'relaxed', 'nostalgic'] },
+      { id: 'teresa-2', artistId: 'teresa', artist: '鄧麗君', title: '甜蜜蜜', year: '1979', videoId: 't_52sK8iM20', moods: ['happy', 'relaxed'] },
+      { id: 'teresa-3', artistId: 'teresa', artist: '鄧麗君', title: '漫步人生路', year: '1983', videoId: '7kM9d8Z2Q5A', moods: ['happy', 'energetic', 'nostalgic'] },
+      { id: 'teresa-4', artistId: 'teresa', artist: '鄧麗君', title: '我只在乎你', year: '1987', videoId: 'W8T3X7qL1yE', moods: ['nostalgic', 'peaceful'] },
+
+      // 譚詠麟 (alan)
+      { id: 'alan-1', artistId: 'alan', artist: '譚詠麟', title: '朋友', year: '1985', videoId: 'R8mG9o0P6cQ', moods: ['nostalgic', 'happy', 'energetic'] },
+      { id: 'alan-2', artistId: 'alan', artist: '譚詠麟', title: '一生中最愛', year: '1991', videoId: '9V6M8q2R4fI', moods: ['nostalgic', 'peaceful', 'relaxed'] },
+      { id: 'alan-3', artistId: 'alan', artist: '譚詠麟', title: '愛在深秋', year: '1984', videoId: '6Q8f9L2M5tA', moods: ['nostalgic', 'relaxed'] },
+      { id: 'alan-4', artistId: 'alan', artist: '譚詠麟', title: '愛情陷阱', year: '1985', videoId: '5G3K8v9P2xU', moods: ['happy', 'energetic'] },
+
+      // 張國榮 (leslie)
+      { id: 'leslie-1', artistId: 'leslie', artist: '張國榮', title: '風繼續吹', year: '1983', videoId: '0k3N2M8P9qI', moods: ['nostalgic', 'peaceful', 'relaxed'] },
+      { id: 'leslie-2', artistId: 'leslie', artist: '張國榮', title: '追', year: '1994', videoId: '3J9P6q2K8vM', moods: ['nostalgic', 'peaceful'] },
+      { id: 'leslie-3', artistId: 'leslie', artist: '張國榮', title: 'Monica', year: '1984', videoId: '2R8M5k9L4xE', moods: ['happy', 'energetic'] },
+      { id: 'leslie-4', artistId: 'leslie', artist: '張國榮', title: '當年情', year: '1986', videoId: '8K5N3m7Q2pA', moods: ['nostalgic', 'relaxed'] },
+
+      // 徐小鳳 (paula)
+      { id: 'paula-1', artistId: 'paula', artist: '徐小鳳', title: '順流逆流', year: '1985', videoId: '4M9K2p8Q6vE', moods: ['nostalgic', 'energetic', 'relaxed'] },
+      { id: 'paula-2', artistId: 'paula', artist: '徐小鳳', title: '風雨同路', year: '1978', videoId: '7P2N5k9M3xI', moods: ['happy', 'energetic', 'nostalgic'] },
+      { id: 'paula-3', artistId: 'paula', artist: '徐小鳳', title: '喜氣洋洋', year: '1979', videoId: '6K8M4p2R9qA', moods: ['happy', 'opera_festive', 'energetic'] },
+      { id: 'paula-4', artistId: 'paula', artist: '徐小鳳', title: '婚紗背後', year: '1986', videoId: '9N3P7k5M2xU', moods: ['nostalgic', 'peaceful'] },
+
+      // 羅文 (roman)
+      { id: 'roman-1', artistId: 'roman', artist: '羅文', title: '獅子山下', year: '1979', videoId: '3L8M6p9K2vA', moods: ['nostalgic', 'energetic', 'relaxed'] },
+      { id: 'roman-2', artistId: 'roman', artist: '羅文', title: '鐵血丹心（與甄妮合唱）', year: '1983', videoId: '5P9K2m8L4xE', moods: ['energetic', 'nostalgic', 'opera_festive'] },
+      { id: 'roman-3', artistId: 'roman', artist: '羅文', title: '前程錦繡', year: '1976', videoId: '8M4K7p2N9qI', moods: ['happy', 'energetic'] },
+      { id: 'roman-4', artistId: 'roman', artist: '羅文', title: '幾許風雨', year: '1986', videoId: '2N6P8k4M9xU', moods: ['nostalgic', 'relaxed', 'peaceful'] },
+
+      // 梅艷芳 (anita)
+      { id: 'anita-1', artistId: 'anita', artist: '梅艷芳', title: '似水流年', year: '1984', videoId: '6M2K9p5L8vA', moods: ['nostalgic', 'peaceful', 'relaxed'] },
+      { id: 'anita-2', artistId: 'anita', artist: '梅艷芳', title: '女人花', year: '1997', videoId: '4P8N2k6M9xE', moods: ['peaceful', 'nostalgic'] },
+      { id: 'anita-3', artistId: 'anita', artist: '梅艷芳', title: '夕陽之歌', year: '1989', videoId: '9K3M7p2N5qI', moods: ['nostalgic', 'relaxed'] },
+      { id: 'anita-4', artistId: 'anita', artist: '梅艷芳', title: '壞女孩', year: '1985', videoId: '7N5P2k8M4xU', moods: ['happy', 'energetic'] },
+
+      // 林子祥 (lam)
+      { id: 'lam-1', artistId: 'lam', artist: '林子祥', title: '男兒當自強', year: '1991', videoId: '5K9M3p7L2vA', moods: ['energetic', 'opera_festive'] },
+      { id: 'lam-2', artistId: 'lam', artist: '林子祥', title: '分分鐘需要你', year: '1980', videoId: '8P2N6k4M9xE', moods: ['happy', 'relaxed', 'nostalgic'] },
+      { id: 'lam-3', artistId: 'lam', artist: '林子祥', title: '真的漢子', year: '1988', videoId: '3M7K5p9N2qI', moods: ['energetic', 'happy'] },
+      { id: 'lam-4', artistId: 'lam', artist: '林子祥', title: '最愛是誰', year: '1986', videoId: '6N4P8k2M5xU', moods: ['peaceful', 'nostalgic', 'relaxed'] },
+
+      // 陳百強 (danny)
+      { id: 'danny-1', artistId: 'danny', artist: '陳百強', title: '一生何求', year: '1989', videoId: '9M3K7p5L2vA', moods: ['nostalgic', 'relaxed', 'peaceful'] },
+      { id: 'danny-2', artistId: 'danny', artist: '陳百強', title: '偏偏喜歡你', year: '1983', videoId: '2P8N4k6M9xE', moods: ['nostalgic', 'peaceful'] },
+      { id: 'danny-3', artistId: 'danny', artist: '陳百強', title: '漣漪', year: '1982', videoId: '7K5M2p9N4qI', moods: ['peaceful', 'relaxed'] },
+      { id: 'danny-4', artistId: 'danny', artist: '陳百強', title: '喝采', year: '1980', videoId: '4N6P9k2M8xU', moods: ['happy', 'energetic'] },
+
+      // 葉蒨文 (sally)
+      { id: 'sally-1', artistId: 'sally', artist: '葉蒨文', title: '祝福', year: '1988', videoId: '8M5K2p7L9vA', moods: ['happy', 'relaxed', 'nostalgic'] },
+      { id: 'sally-2', artistId: 'sally', artist: '葉蒨文', title: '瀟灑走一回', year: '1991', videoId: '3P9N5k2M7xE', moods: ['energetic', 'happy'] },
+      { id: 'sally-3', artistId: 'sally', artist: '葉蒨文', title: '零時十分', year: '1984', videoId: '6K2M8p4N9qI', moods: ['peaceful', 'nostalgic'] },
+      { id: 'sally-4', artistId: 'sally', artist: '葉蒨文', title: '情人知己', year: '1992', videoId: '5N7P3k9M2xU', moods: ['relaxed', 'nostalgic'] },
+
+      // Beyond (beyond)
+      { id: 'beyond-1', artistId: 'beyond', artist: 'Beyond', title: '海闊天空', year: '1993', videoId: 'qu_FSptjRic', moods: ['energetic', 'nostalgic'] },
+      { id: 'beyond-2', artistId: 'beyond', artist: 'Beyond', title: '光輝歲月', year: '1990', videoId: 's5cM4x5J8vA', moods: ['energetic', 'nostalgic'] },
+      { id: 'beyond-3', artistId: 'beyond', artist: 'Beyond', title: '真的愛你', year: '1989', videoId: '8K9M3p5N2qE', moods: ['happy', 'nostalgic', 'relaxed'] },
+      { id: 'beyond-4', artistId: 'beyond', artist: 'Beyond', title: '喜歡你', year: '1988', videoId: '4P7N2k8M6xI', moods: ['relaxed', 'peaceful', 'nostalgic'] },
+
+      // 粵曲經典 (opera)
+      { id: 'opera-1', artistId: 'opera', artist: '粵曲經典', title: '帝女花之香夭（任劍輝・白雪仙）', year: '1957', videoId: '9K4M7p2L5vA', moods: ['opera_festive', 'nostalgic'] },
+      { id: 'opera-2', artistId: 'opera', artist: '粵曲經典', title: '紫釵記之劍合釵圓（任白）', year: '1957', videoId: '2P6N8k4M7xE', moods: ['opera_festive', 'nostalgic', 'relaxed'] },
+      { id: 'opera-3', artistId: 'opera', artist: '粵曲經典', title: '荔枝頌（紅線女）', year: '1957', videoId: '7M3K9p5N2qI', moods: ['opera_festive', 'happy'] },
+      { id: 'opera-4', artistId: 'opera', artist: '粵曲經典', title: '鳳閣恩仇未了情（麥炳榮・鳳凰女）', year: '1962', videoId: '5N8P2k6M9xU', moods: ['opera_festive', 'nostalgic'] },
+    ];
+
+    /* =========================================================================
+       2. APPLICATION STATE & CONSTANTS
+       ========================================================================= */
+    const STORAGE_FONT_KEY = 'hk_elderly_music_font_xl';
+    const STORAGE_FAV_KEY  = 'hk_elderly_music_favorites_v1';
+
+    const state = {
+      step: 1,
+      selectedMoodId: 'nostalgic',
+      selectedArtistIds: new Set(['sam', 'teresa']),
+      customArtistText: '',
+      playlist: [],
+      currentIndex: 0,
+      isPlaying: false,
+      isShuffle: false,
+      isRepeatOne: false,
+      volume: 80,
+      sleepSecondsLeft: 0,
+      sleepIntervalId: null,
+      ytApiReady: false,
+      ytPlayer: null,
+      failedTrackIds: new Set(),
+      skipTimeoutId: null,
+    };
+
+    // Real photographic face portrait cache (artistId -> verified image URL)
+    const artistPhotoCache = {};
+
+    /* =========================================================================
+       3. INITIALIZATION & CANVAS PNG WEB CLIP / FAVICON / MANIFEST
+       ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        if (localStorage.getItem(STORAGE_FONT_KEY) === 'true') {
+          setFontSize(true, false);
+        }
+      } catch (e) {}
+
+      initCanvasIconsAndManifest();
+      renderMoods();
+      renderArtists();
+      fetchAllArtistPortraits();
+      updateStepUI();
+      updateFavBadge();
+    });
+
+    function drawAppIconPng(size, rounded) {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return '';
+
+        const r = rounded ? size * 0.22 : 0;
+        const grad = ctx.createLinearGradient(0, 0, size, size);
+        grad.addColorStop(0, '#FF5E62');
+        grad.addColorStop(0.5, '#FA243C');
+        grad.addColorStop(1, '#C8132B');
+
+        ctx.beginPath();
+        if (r > 0) {
+          ctx.moveTo(r, 0);
+          ctx.arcTo(size, 0, size, size, r);
+          ctx.arcTo(size, size, 0, size, r);
+          ctx.arcTo(0, size, 0, 0, r);
+          ctx.arcTo(0, 0, size, 0, r);
+        } else {
+          ctx.rect(0, 0, size, size);
+        }
+        ctx.closePath();
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        // Subtle vinyl grooves
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.24)';
+        ctx.lineWidth = Math.max(2, size * 0.022);
+        ctx.beginPath();
+        ctx.arc(size * 0.5, size * 0.5, size * 0.36, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+        ctx.lineWidth = Math.max(1.5, size * 0.014);
+        ctx.beginPath();
+        ctx.arc(size * 0.5, size * 0.5, size * 0.26, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Crisp white double musical note
+        ctx.fillStyle = '#FFFFFF';
+        const s = size / 180;
+        ctx.save();
+        ctx.scale(s, s);
+        ctx.fillRect(114, 46, 13, 76);
+        ctx.beginPath();
+        ctx.ellipse(106, 124, 21, 16, -0.25, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillRect(72, 57, 13, 76);
+        ctx.beginPath();
+        ctx.ellipse(64, 135, 21, 16, -0.25, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(72, 57);
+        ctx.lineTo(127, 44);
+        ctx.lineTo(127, 62);
+        ctx.lineTo(72, 75);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        return canvas.toDataURL('image/png');
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function initCanvasIconsAndManifest() {
+      try {
+        // 180x180 opaque PNG for iOS Safari Web Clip
+        const applePng = drawAppIconPng(180, false);
+        if (applePng) {
+          const appleEl = document.getElementById('apple-touch-icon');
+          if (appleEl) appleEl.href = applePng;
+        }
+
+        // 32x32 PNG for shortcut favicon
+        const favPng = drawAppIconPng(32, true);
+        if (favPng) {
+          const shortEl = document.getElementById('shortcut-favicon');
+          if (shortEl) {
+            shortEl.type = 'image/png';
+            shortEl.href = favPng;
+          }
+        }
+
+        // Dynamic Blob PWA Manifest with 192x192 & 512x512 PNG icons
+        const icon192 = drawAppIconPng(192, true);
+        const icon512 = drawAppIconPng(512, true);
+        const icons = [];
+        if (icon192) icons.push({ src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' });
+        if (icon512) icons.push({ src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' });
+
+        const manifestObj = {
+          name: '老友記金曲點播台',
+          short_name: '老友記金曲',
+          description: '專為香港老友記設計：揀心情、揀歌星、自動連播香港經典金曲。',
+          lang: 'zh-HK',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#FFFFFF',
+          theme_color: '#FA243C',
+          icons: icons,
+        };
+        const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+        const manifestEl = document.getElementById('pwa-manifest');
+        if (manifestEl) manifestEl.href = URL.createObjectURL(blob);
+      } catch (e) {}
+    }
+
+    /* =========================================================================
+       4. FONT SIZE, NAVIGATION & TOAST HELPERS
+       ========================================================================= */
+    function setFontSize(isXL, save = true) {
+      document.documentElement.classList.toggle('font-xl', isXL);
+      const btnNormal = document.getElementById('btn-font-normal');
+      const btnXL = document.getElementById('btn-font-xl');
+      if (isXL) {
+        btnXL.className = 'min-h-[40px] px-3 sm:px-3.5 rounded-full text-sm font-bold transition-all bg-white text-am-ink shadow-sm';
+        btnNormal.className = 'min-h-[40px] px-3 sm:px-3.5 rounded-full text-sm font-bold transition-all text-am-sub hover:text-am-ink';
+      } else {
+        btnNormal.className = 'min-h-[40px] px-3 sm:px-3.5 rounded-full text-sm font-bold transition-all bg-white text-am-ink shadow-sm';
+        btnXL.className = 'min-h-[40px] px-3 sm:px-3.5 rounded-full text-sm font-bold transition-all text-am-sub hover:text-am-ink';
+      }
+      if (save) {
+        try { localStorage.setItem(STORAGE_FONT_KEY, isXL ? 'true' : 'false'); } catch (e) {}
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      box.classList.add('toast-animate');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+        box.classList.remove('toast-animate');
+      }, 3200);
+    }
+
+    function goToStep(stepNum) {
+      if (stepNum === 3 && state.playlist.length === 0 && !state.customArtistText.trim()) {
+        showToast('請先揀最少一位歌星，再生成歌單！');
+        stepNum = 2;
+      }
+      state.step = stepNum;
+      updateStepUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateStepUI() {
+      document.getElementById('step-1').classList.toggle('hidden', state.step !== 1);
+      document.getElementById('step-2').classList.toggle('hidden', state.step !== 2);
+      document.getElementById('step-3').classList.toggle('hidden', state.step !== 3);
+      document.getElementById('step2-bottom-bar').classList.toggle('hidden', state.step !== 2);
+
+      [1, 2, 3].forEach((n) => {
+        const tab = document.getElementById(`step-tab-${n}`);
+        if (n === state.step) {
+          tab.className = 'min-h-[48px] rounded-xl font-black text-sm sm:text-base transition-all flex items-center justify-center gap-1.5 bg-white text-am-red shadow-sm';
+        } else {
+          tab.className = 'min-h-[48px] rounded-xl font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-1.5 text-am-sub hover:text-am-ink';
+        }
+      });
+
+      const mood = MOODS.find((m) => m.id === state.selectedMoodId) || MOODS[0];
+      const moodPill = document.getElementById('step2-mood-pill');
+      if (moodPill) {
+        moodPill.textContent = `${mood.emoji} 今日心情：${mood.title}`;
+      }
+    }
+
+    /* =========================================================================
+       5. STEP 1: MOOD CARDS
+       ========================================================================= */
+    function renderMoods() {
+      const grid = document.getElementById('mood-grid');
+      grid.innerHTML = MOODS.map((m) => {
+        const isSel = state.selectedMoodId === m.id;
+        return `
+          <button
+            type="button"
+            onclick="selectMood('${m.id}')"
+            class="group relative overflow-hidden rounded-3xl p-6 sm:p-7 text-left text-white bg-gradient-to-br ${m.gradient} shadow-md hover:shadow-xl active:scale-[0.98] transition-all min-h-[156px] flex flex-col justify-between ${isSel ? 'ring-4 ring-am-red ring-offset-2' : ''}"
+          >
+            <div class="flex items-start justify-between gap-3">
+              <span class="text-4xl sm:text-5xl drop-shadow-sm" aria-hidden="true">${m.emoji}</span>
+              ${isSel ? '<span class="px-3 py-1 rounded-full bg-white/25 backdrop-blur-md text-xs font-black tracking-wide">已選</span>' : ''}
+            </div>
+            <div class="mt-4">
+              <div class="text-2xl font-black tracking-tight leading-snug">${m.title}</div>
+              <div class="text-sm sm:text-base font-semibold text-white/90 mt-1">${m.subtitle}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectMood(moodId) {
+      state.selectedMoodId = moodId;
+      renderMoods();
+      goToStep(2);
+    }
+
+    /* =========================================================================
+       6. STEP 2: 12 ARTISTS & 3-TIER FACE PORTRAIT SYSTEM
+       ========================================================================= */
+    function getArtistSvgPortrait(id) {
+      const configs = {
+        sam:    { bg1: '#FFE2D6', bg2: '#F6B69E', skin: '#F4C7A6', hair: '#2A1D18', shirt: '#C0392B', collar: '#FFFFFF', hairStyle: 'layered70s', extras: '' },
+        teresa: { bg1: '#FCE1EC', bg2: '#F3B4CE', skin: '#F9D6C1', hair: '#241816', shirt: '#D81B60', collar: '#FFF0F5', hairStyle: 'wavyBob',    extras: 'pearls' },
+        alan:   { bg1: '#FFE8CC', bg2: '#F7C282', skin: '#F3C4A2', hair: '#261A14', shirt: '#1E5B9A', collar: '#FFFFFF', hairStyle: 'vol80s',     extras: '' },
+        leslie: { bg1: '#E8E0FA', bg2: '#C7B6F2', skin: '#F7CEB3', hair: '#1B171D', shirt: '#2C2A35', collar: '#FFFFFF', hairStyle: 'refined90s', extras: '' },
+        paula:  { bg1: '#FFF2CC', bg2: '#E8C56E', skin: '#F8D4BC', hair: '#1E1512', shirt: '#222222', collar: '#FFFFFF', hairStyle: 'curlyWaves', extras: 'polkaPearls' },
+        roman:  { bg1: '#FADBD8', bg2: '#E5989B', skin: '#F2C2A0', hair: '#1E1614', shirt: '#8E1B1B', collar: '#FFD700', hairStyle: 'highSwept',  extras: 'bowtie' },
+        anita:  { bg1: '#F1DCF7', bg2: '#D29CE6', skin: '#F7D2BA', hair: '#1C141E', shirt: '#6A1B9A', collar: '#F8D775', hairStyle: 'glamStage',  extras: 'redLipsGold' },
+        lam:    { bg1: '#D5F0EC', bg2: '#8CD1C7', skin: '#EEBFA0', hair: '#231B17', shirt: '#00695C', collar: '#FFFFFF', hairStyle: 'classicMale', extras: 'mustache' },
+        danny:  { bg1: '#DBEAFE', bg2: '#9AC3FA', skin: '#F8D2B8', hair: '#1E1818', shirt: '#3B6CB7', collar: '#E6F0FF', hairStyle: 'gentlePart', extras: 'scarf' },
+        sally:  { bg1: '#FFE0EA', bg2: '#F59BB9', skin: '#F7CBB0', hair: '#2D1C16', shirt: '#C2185B', collar: '#FFF5F8', hairStyle: 'bigWaves',   extras: 'goldHoops' },
+        beyond: { bg1: '#E2E8F0', bg2: '#A8B8CC', skin: '#F4C9AB', hair: '#1A1A1D', shirt: '#2B4C7E', collar: '#DCE6F2', hairStyle: 'band90s',    extras: 'glasses' },
+        opera:  { bg1: '#FDE2E2', bg2: '#EFA3A3', skin: '#FCE0D0', hair: '#171316', shirt: '#B71C1C', collar: '#F6C945', hairStyle: 'operaBun',   extras: 'operaCrown' },
+      };
+      const c = configs[id] || configs.sam;
+
+      const hairBack = {
+        wavyBob:    `<path d="M22 52 C18 74 20 92 29 98 L91 98 C100 92 102 74 98 52 C95 24 80 15 60 15 C40 15 25 24 22 52 Z" fill="${c.hair}"/>`,
+        curlyWaves: `<path d="M16 54 C11 72 15 95 28 102 L92 102 C105 95 109 72 104 54 C102 22 84 12 60 12 C36 12 18 22 16 54 Z" fill="${c.hair}"/>`,
+        glamStage:  `<path d="M20 50 C16 68 20 88 30 96 L90 96 C100 88 104 68 100 50 C98 20 82 12 60 12 C38 12 22 20 20 50 Z" fill="${c.hair}"/>`,
+        bigWaves:   `<path d="M16 54 C12 76 16 96 28 104 L92 104 C104 96 108 76 104 54 C100 22 82 12 60 12 C38 12 20 22 16 54 Z" fill="${c.hair}"/>`,
+        operaBun:   `<circle cx="60" cy="20" r="14" fill="${c.hair}"/><path d="M24 54 C22 72 26 86 34 92 L86 92 C94 86 98 72 96 54 C94 26 80 18 60 18 C40 18 26 26 24 54 Z" fill="${c.hair}"/>`,
+      }[c.hairStyle] || '';
+
+      const hairFront = {
+        layered70s:  `<path d="M28 54 C28 28 42 18 60 18 C78 18 92 28 92 54 C89 40 78 32 62 34 C46 36 35 40 28 54 Z" fill="${c.hair}"/>`,
+        wavyBob:     `<path d="M28 52 C30 28 43 20 60 20 C77 20 90 28 92 52 C84 36 72 32 58 34 C44 36 35 42 28 52 Z" fill="${c.hair}"/>`,
+        vol80s:      `<path d="M27 52 C25 24 41 14 60 15 C79 14 95 24 93 52 C88 36 76 30 60 32 C44 30 32 36 27 52 Z" fill="${c.hair}"/>`,
+        refined90s:  `<path d="M28 52 C28 26 42 18 60 18 C78 18 92 26 92 52 C87 38 75 30 63 32 C50 34 38 38 28 52 Z" fill="${c.hair}"/>`,
+        curlyWaves:  `<path d="M26 50 C28 24 44 16 60 16 C76 16 92 24 94 50 C84 34 72 30 60 32 C48 30 36 34 26 50 Z" fill="${c.hair}"/>`,
+        highSwept:   `<path d="M28 50 C26 22 44 10 62 12 C80 14 94 24 92 50 C86 34 74 28 60 29 C46 30 35 36 28 50 Z" fill="${c.hair}"/>`,
+        glamStage:   `<path d="M27 52 C28 24 44 16 62 16 C80 16 93 26 93 52 C85 36 72 32 56 35 C42 38 34 42 27 52 Z" fill="${c.hair}"/>`,
+        classicMale: `<path d="M29 52 C29 28 43 20 60 20 C77 20 91 28 91 52 C86 38 74 32 60 32 C46 32 34 38 29 52 Z" fill="${c.hair}"/>`,
+        gentlePart:  `<path d="M28 53 C28 26 42 18 60 18 C78 18 92 26 92 53 C86 38 72 32 56 34 C42 36 34 42 28 53 Z" fill="${c.hair}"/>`,
+        bigWaves:    `<path d="M26 52 C28 24 44 16 60 16 C76 16 92 24 94 52 C84 35 72 31 60 32 C48 31 36 35 26 52 Z" fill="${c.hair}"/>`,
+        band90s:     `<path d="M26 54 C26 26 40 16 60 16 C80 16 94 26 94 54 C88 38 76 32 60 35 C44 38 32 42 26 54 Z" fill="${c.hair}"/>`,
+        operaBun:    `<path d="M28 52 C30 28 44 22 60 22 C76 22 90 28 92 52 C84 38 72 34 60 34 C48 34 36 38 28 52 Z" fill="${c.hair}"/>`,
+      }[c.hairStyle] || '';
+
+      let extrasSvg = '';
+      if (c.extras === 'pearls') {
+        extrasSvg = `<circle cx="32" cy="68" r="3.2" fill="#FFFDF8" stroke="#E2C8B8" stroke-width="0.8"/><circle cx="88" cy="68" r="3.2" fill="#FFFDF8" stroke="#E2C8B8" stroke-width="0.8"/>`;
+      } else if (c.extras === 'polkaPearls') {
+        extrasSvg = `
+          <circle cx="31" cy="68" r="3.4" fill="#FFFDF8" stroke="#D4AF37" stroke-width="0.9"/>
+          <circle cx="89" cy="68" r="3.4" fill="#FFFDF8" stroke="#D4AF37" stroke-width="0.9"/>
+          <circle cx="42" cy="108" r="3" fill="#FFFFFF"/><circle cx="56" cy="112" r="3" fill="#FFFFFF"/><circle cx="72" cy="108" r="3" fill="#FFFFFF"/>
+        `;
+      } else if (c.extras === 'bowtie') {
+        extrasSvg = `<polygon points="50,96 60,101 50,106" fill="#FFD700"/><polygon points="70,96 60,101 70,106" fill="#FFD700"/><circle cx="60" cy="101" r="2.8" fill="#E65100"/>`;
+      } else if (c.extras === 'redLipsGold') {
+        extrasSvg = `
+          <ellipse cx="31" cy="70" rx="2.5" ry="4.5" fill="#F6C945"/>
+          <ellipse cx="89" cy="70" rx="2.5" ry="4.5" fill="#F6C945"/>
+          <path d="M51 73 Q60 79 69 73 Q60 76 51 73 Z" fill="#D81B60"/>
+        `;
+      } else if (c.extras === 'mustache') {
+        extrasSvg = `<path d="M46 72 Q53 67 60 71 Q67 67 74 72 Q67 75 60 73 Q53 75 46 72 Z" fill="${c.hair}"/>`;
+      } else if (c.extras === 'scarf') {
+        extrasSvg = `<path d="M40 94 Q60 105 80 94 L77 104 Q60 113 43 104 Z" fill="#E6F0FF"/>`;
+      } else if (c.extras === 'goldHoops') {
+        extrasSvg = `<circle cx="31" cy="69" r="4" fill="none" stroke="#F6C945" stroke-width="2"/><circle cx="89" cy="69" r="4" fill="none" stroke="#F6C945" stroke-width="2"/>`;
+      } else if (c.extras === 'glasses') {
+        extrasSvg = `
+          <circle cx="49" cy="58" r="8" fill="none" stroke="#222222" stroke-width="1.8"/>
+          <circle cx="71" cy="58" r="8" fill="none" stroke="#222222" stroke-width="1.8"/>
+          <line x1="57" y1="58" x2="63" y2="58" stroke="#222222" stroke-width="1.8"/>
+        `;
+      } else if (c.extras === 'operaCrown') {
+        extrasSvg = `
+          <circle cx="60" cy="24" r="4.5" fill="#FA243C" stroke="#FFD700" stroke-width="1.5"/>
+          <circle cx="47" cy="28" r="3.2" fill="#FFD700"/><circle cx="73" cy="28" r="3.2" fill="#FFD700"/>
+          <circle cx="32" cy="68" r="3" fill="#FFD700"/><circle cx="88" cy="68" r="3" fill="#FFD700"/>
+        `;
+      }
+
+      const gradId = `bg-${id}-${Math.random().toString(36).slice(2, 6)}`;
+      return `
+        <svg viewBox="0 0 120 120" class="w-full h-full block" aria-hidden="true">
+          <defs>
+            <linearGradient id="${gradId}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${c.bg1}"/>
+              <stop offset="100%" stop-color="${c.bg2}"/>
+            </linearGradient>
+          </defs>
+          <rect width="120" height="120" fill="url(#${gradId})"/>
+          ${hairBack}
+          <path d="M18 120 C22 96 38 89 60 89 C82 89 98 96 102 120 Z" fill="${c.shirt}"/>
+          <path d="M48 89 L60 103 L72 89 Z" fill="${c.collar}"/>
+          <rect x="52" y="77" width="16" height="16" rx="7" fill="${c.skin}"/>
+          <circle cx="33" cy="60" r="5.5" fill="${c.skin}"/>
+          <circle cx="87" cy="60" r="5.5" fill="${c.skin}"/>
+          <ellipse cx="60" cy="57" rx="27" ry="30" fill="${c.skin}"/>
+          <ellipse cx="42" cy="65" rx="5.5" ry="3" fill="#FA243C" fill-opacity="0.16"/>
+          <ellipse cx="78" cy="65" rx="5.5" ry="3" fill="#FA243C" fill-opacity="0.16"/>
+          <path d="M43 51 Q49 48 54 51" fill="none" stroke="${c.hair}" stroke-width="2" stroke-linecap="round"/>
+          <path d="M66 51 Q71 48 77 51" fill="none" stroke="${c.hair}" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="49" cy="58" r="3" fill="#1D1D1F"/>
+          <circle cx="71" cy="58" r="3" fill="#1D1D1F"/>
+          <circle cx="50" cy="57" r="1" fill="#FFFFFF"/>
+          <circle cx="72" cy="57" r="1" fill="#FFFFFF"/>
+          <path d="M60 59 Q58 64 60 66" fill="none" stroke="#C98D6B" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M51 73 Q60 80 69 73" fill="none" stroke="#B85050" stroke-width="2.4" stroke-linecap="round"/>
+          ${hairFront}
+          ${extrasSvg}
+        </svg>
+      `;
+    }
+
+    function renderArtistAvatarHtml(artistId, imgIdAttr = '') {
+      const cached = artistPhotoCache[artistId];
+      const idAttr = imgIdAttr ? `id="${imgIdAttr}"` : '';
+      return `
+        <div class="w-full h-full relative bg-am-surface">
+          <div class="w-full h-full">${getArtistSvgPortrait(artistId)}</div>
+          <img
+            ${idAttr}
+            src="${cached || ''}"
+            alt=""
+            referrerpolicy="no-referrer"
+            onload="if(this.naturalWidth>=100){this.style.opacity='1';}"
+            onerror="this.style.opacity='0';"
+            style="object-fit: cover; object-position: 50% 18%; opacity: ${cached ? '1' : '0'};"
+            class="absolute inset-0 w-full h-full transition-opacity duration-300 pointer-events-none"
+          />
+        </div>
+      `;
+    }
+
+    function renderArtists() {
+      const grid = document.getElementById('artist-grid');
+      grid.innerHTML = ARTISTS.map((a) => {
+        const sel = state.selectedArtistIds.has(a.id);
+        const count = SONGS.filter((s) => s.artistId === a.id).length;
+        return `
+          <button
+            type="button"
+            onclick="toggleArtist('${a.id}')"
+            aria-pressed="${sel}"
+            class="group flex flex-col items-center text-center p-3.5 sm:p-4 rounded-3xl transition-all active:scale-[0.97] ${sel ? 'bg-[#FA243C]/[0.06] border border-[#FA243C]/20' : 'bg-white hover:bg-am-surface border border-black/[0.06]'}"
+          >
+            <div class="relative w-24 h-24 sm:w-28 sm:h-28 mb-3">
+              <div class="w-full h-full rounded-full overflow-hidden border-[3px] border-white transition-transform duration-150 ${sel ? 'artist-ring-selected scale-[1.03]' : 'artist-ring-default'}">
+                ${renderArtistAvatarHtml(a.id, `artist-photo-${a.id}`)}
+              </div>
+              ${sel ? '<span class="absolute bottom-0 right-0 w-8 h-8 rounded-full bg-am-red text-white border-[3px] border-white flex items-center justify-center text-sm font-black shadow-md" aria-hidden="true">✓</span>' : ''}
+            </div>
+            <div class="text-base sm:text-lg font-black leading-tight ${sel ? 'text-am-red' : 'text-am-ink'}">${a.name}</div>
+            <div class="text-xs text-am-sub font-semibold mt-1 line-clamp-1">${a.era}</div>
+            <span class="mt-2 inline-block px-2.5 py-0.5 rounded-full text-xs font-bold ${sel ? 'bg-am-red text-white' : 'bg-am-surface text-am-sub border border-black/[0.06]'}">
+              ${count} 首金曲
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('selected-artist-count').textContent = state.selectedArtistIds.size;
+    }
+
+    function toggleArtist(artistId) {
+      if (state.selectedArtistIds.has(artistId)) {
+        state.selectedArtistIds.delete(artistId);
+      } else {
+        state.selectedArtistIds.add(artistId);
+      }
+      renderArtists();
+    }
+
+    function selectAllArtists() {
+      ARTISTS.forEach((a) => state.selectedArtistIds.add(a.id));
+      renderArtists();
+      showToast('已全選全部 12 位經典歌星！');
+    }
+
+    function clearAllArtists() {
+      state.selectedArtistIds.clear();
+      renderArtists();
+      showToast('已清除所有已選歌星。');
+    }
+
+    // Tier 1: Deezer Artist JSONP API
+    function fetchDeezerPortrait(query) {
+      return new Promise((resolve) => {
+        const cbName = 'dzCb_' + Math.random().toString(36).slice(2, 10);
+        const script = document.createElement('script');
+        let settled = false;
+
+        const cleanup = () => {
+          if (script.parentNode) script.parentNode.removeChild(script);
+          try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+        };
+
+        const timer = setTimeout(() => {
+          if (!settled) {
+            settled = true;
+            cleanup();
+            resolve(null);
+          }
+        }, 4500);
+
+        window[cbName] = (res) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          cleanup();
+          try {
+            const list = (res && Array.isArray(res.data)) ? res.data : [];
+            for (const item of list) {
+              const pic = item.picture_big || item.picture_medium || '';
+              if (pic && !pic.includes('/artist//') && !pic.includes('d41d8cd98f00b204e9800998ecf8427e')) {
+                resolve(pic);
+                return;
+              }
+            }
+          } catch (e) {}
+          resolve(null);
+        };
+
+        script.onerror = () => {
+          if (!settled) {
+            settled = true;
+            clearTimeout(timer);
+            cleanup();
+            resolve(null);
+          }
+        };
+
+        script.src = `https://api.deezer.com/search/artist?q=${encodeURIComponent(query)}&limit=5&output=jsonp&callback=${cbName}`;
+        document.head.appendChild(script);
+      });
+    }
+
+    // Tier 2: Wikipedia REST Summary API (zh then en)
+    async function fetchWikipediaPortrait(zhTitle, enTitle) {
+      const urls = [
+        zhTitle ? `https://zh.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(zhTitle)}` : null,
+        enTitle ? `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(enTitle)}` : null,
+      ].filter(Boolean);
+
+      for (const url of urls) {
+        try {
+          const resp = await fetch(url, { mode: 'cors' });
+          if (!resp.ok) continue;
+          const data = await resp.json();
+          const src = data && data.thumbnail && data.thumbnail.source;
+          if (src && /\.(jpe?g|png|webp)(\?.*)?$/i.test(src)) {
+            return src;
+          }
+        } catch (e) {}
+      }
+      return null;
+    }
+
+    function applyArtistPhoto(artistId, url) {
+      if (!url) return;
+      artistPhotoCache[artistId] = url;
+      const img = document.getElementById(`artist-photo-${artistId}`);
+      if (img) img.src = url;
+    }
+
+    function fetchAllArtistPortraits() {
+      ARTISTS.forEach(async (artist) => {
+        if (artistPhotoCache[artist.id]) return;
+        for (const q of artist.deezerQ) {
+          const dzUrl = await fetchDeezerPortrait(q);
+          if (dzUrl) {
+            applyArtistPhoto(artist.id, dzUrl);
+            return;
+          }
+        }
+        const wikiUrl = await fetchWikipediaPortrait(artist.zhWiki, artist.enWiki);
+        if (wikiUrl) {
+          applyArtistPhoto(artist.id, wikiUrl);
+        }
+      });
+    }
+
+    /* =========================================================================
+       7. STRICT PLAYLIST GENERATION & STEP 3 PLAYER
+       ========================================================================= */
+    function generateAndPlay() {
+      const customInput = document.getElementById('custom-artist-input');
+      state.customArtistText = customInput ? customInput.value.trim() : '';
+
+      const selectedIds = Array.from(state.selectedArtistIds);
+
+      if (selectedIds.length === 0 && !state.customArtistText) {
+        showToast('請揀最少一位歌星，或者輸入其他心水歌星名！');
+        return;
+      }
+
+      const mood = MOODS.find((m) => m.id === state.selectedMoodId) || MOODS[0];
+      document.getElementById('player-mood-badge').textContent = `${mood.emoji} ${mood.title}`;
+
+      // Case A: 0 preset artists selected, ONLY custom artist typed
+      if (selectedIds.length === 0 && state.customArtistText) {
+        state.playlist = [];
+        document.getElementById('standard-player-layout').classList.add('hidden');
+        document.getElementById('custom-only-panel').classList.remove('hidden');
+        document.getElementById('player-playlist-title').textContent = `「${state.customArtistText}」專屬點播`;
+        document.getElementById('custom-only-title').textContent = `「${state.customArtistText}」經典金曲`;
+        document.getElementById('custom-only-desc').textContent = `你揀咗「${state.customArtistText}」（${mood.title}），我哋絕不混入其他歌星。撳下面個大掣即刻喺 YouTube 聽佢嘅靚歌！`;
+        const ytQuery = `${state.customArtistText} ${mood.ytKeyword}`;
+        document.getElementById('custom-only-yt-btn').href = `https://www.youtube.com/results?search_query=${encodeURIComponent(ytQuery)}`;
+        pausePlaybackSilently();
+        goToStep(3);
+        return;
+      }
+
+      // Case B: STRICTLY filter SONGS to ONLY selected artist IDs (NEVER add unselected artists!)
+      const strictSongs = SONGS.filter((s) => state.selectedArtistIds.has(s.artistId));
+      const moodMatches = strictSongs.filter((s) => s.moods.includes(state.selectedMoodId));
+      const otherFromSameArtists = strictSongs.filter((s) => !s.moods.includes(state.selectedMoodId));
+
+      state.playlist = [...moodMatches, ...otherFromSameArtists];
+      state.currentIndex = 0;
+      state.failedTrackIds.clear();
+
+      document.getElementById('custom-only-panel').classList.add('hidden');
+      document.getElementById('standard-player-layout').classList.remove('hidden');
+
+      const artistNames = selectedIds
+        .map((id) => (ARTISTS.find((a) => a.id === id) || {}).name)
+        .filter(Boolean);
+      const titleArtists = artistNames.length <= 3 ? artistNames.join('、') : `${artistNames.slice(0, 3).join('、')} 等 ${artistNames.length} 位歌星`;
+      document.getElementById('player-playlist-title').textContent = `${titleArtists}・${mood.title}歌單`;
+
+      // Direct YouTube watch_videos multi-video auto-playlist URL
+      const videoIdsStr = state.playlist.map((s) => s.videoId).join(',');
+      document.getElementById('btn-open-yt-playlist').href = `https://www.youtube.com/watch_videos?video_ids=${encodeURIComponent(videoIdsStr)}`;
+
+      // If user also typed a custom artist alongside preset artists, show a helpful bonus YouTube link
+      const extraWrap = document.getElementById('custom-artist-extra-link-wrap');
+      const extraLink = document.getElementById('custom-artist-extra-link');
+      if (state.customArtistText) {
+        extraLink.href = `https://www.youtube.com/results?search_query=${encodeURIComponent(state.customArtistText + ' 經典金曲')}`;
+        extraLink.textContent = `🔍 另外喺 YouTube 搵「${state.customArtistText}」嘅金曲 →`;
+        extraWrap.classList.remove('hidden');
+      } else {
+        extraWrap.classList.add('hidden');
+      }
+
+      goToStep(3);
+      renderTracklist();
+      loadTrack(0, true);
+    }
+
+    /* =========================================================================
+       8. YOUTUBE IFRAME API PLAYER & ERROR FALLBACK
+       ========================================================================= */
+    window.onYouTubeIframeAPIReady = function () {
+      state.ytApiReady = true;
+      if (state.step === 3 && state.playlist.length > 0 && !state.ytPlayer) {
+        initOrLoadYouTube(state.playlist[state.currentIndex].videoId, true);
+      }
+    };
+
+    function initOrLoadYouTube(videoId, autoplay) {
+      hidePlayerNotice();
+      if (!state.ytApiReady || typeof YT === 'undefined' || !YT.Player) {
+        // Fallback direct iframe if API script hasn't finished yet
+        const mount = document.getElementById('yt-player-mount');
+        mount.innerHTML = `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${encodeURIComponent(videoId)}?autoplay=${autoplay ? 1 : 0}&playsinline=1&rel=0&modestbranding=1&hl=zh-TW" title="YouTube 金曲播放器" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+        return;
+      }
+
+      if (!state.ytPlayer) {
+        state.ytPlayer = new YT.Player('yt-player-mount', {
+          width: '100%',
+          height: '100%',
+          videoId: videoId,
+          playerVars: {
+            autoplay: autoplay ? 1 : 0,
+            playsinline: 1,
+            rel: 0,
+            modestbranding: 1,
+            hl: 'zh-TW',
+          },
+          events: {
+            onReady: (e) => {
+              try {
+                const iframe = e.target.getIframe();
+                if (iframe) iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+                e.target.setVolume(state.volume);
+                if (autoplay) e.target.playVideo();
+              } catch (err) {}
+            },
+            onStateChange: onPlayerStateChange,
+            onError: onPlayerError,
+          },
+        });
+      } else {
+        try {
+          if (autoplay) {
+            state.ytPlayer.loadVideoById(videoId);
+          } else {
+            state.ytPlayer.cueVideoById(videoId);
+          }
+        } catch (err) {}
+      }
+    }
+
+    function onPlayerStateChange(event) {
+      if (event.data === YT.PlayerState.PLAYING) {
+        state.isPlaying = true;
+        hidePlayerNotice();
+        updatePlayPauseUI();
+        renderTracklist();
+      } else if (event.data === YT.PlayerState.PAUSED) {
+        state.isPlaying = false;
+        updatePlayPauseUI();
+        renderTracklist();
+      } else if (event.data === YT.PlayerState.ENDED) {
+        if (state.isRepeatOne) {
+          loadTrack(state.currentIndex, true);
+        } else {
+          nextTrack();
+        }
+      }
+    }
+
+    function onPlayerError(event) {
+      const current = state.playlist[state.currentIndex];
+      if (current) {
+        state.failedTrackIds.add(current.id);
+      }
+
+      // Prevent infinite error loop if every track in a small playlist fails
+      if (state.failedTrackIds.size >= state.playlist.length) {
+        showPlayerNotice('呢張歌單嘅影片暫時受版權限制未能喺網頁內播放，請撳下面紅色大掣「📺 直接喺 YouTube 自動連播成張歌單」！');
+        const ytBtn = document.getElementById('btn-open-yt-playlist');
+        if (ytBtn) ytBtn.classList.add('ring-4', 'ring-amber-300');
+        return;
+      }
+
+      showPlayerNotice('呢首歌受版權限制未能在網頁播放，正自動跳去下一首...');
+      clearTimeout(state.skipTimeoutId);
+      state.skipTimeoutId = setTimeout(() => {
+        nextTrack();
+      }, 1800);
+    }
+
+    function showPlayerNotice(msg) {
+      const banner = document.getElementById('player-notice-banner');
+      const text = document.getElementById('player-notice-text');
+      if (banner && text) {
+        text.textContent = msg;
+        banner.classList.remove('hidden');
+      }
+    }
+
+    function hidePlayerNotice() {
+      const banner = document.getElementById('player-notice-banner');
+      if (banner) banner.classList.add('hidden');
+    }
+
+    function loadTrack(index, autoplay = true) {
+      if (state.playlist.length === 0) return;
+      clearTimeout(state.skipTimeoutId);
+      state.currentIndex = (index + state.playlist.length) % state.playlist.length;
+      const track = state.playlist[state.currentIndex];
+
+      document.getElementById('now-playing-title').textContent = track.title;
+      document.getElementById('now-playing-artist').textContent = `${track.artist}・${track.year}`;
+      document.getElementById('now-playing-counter').textContent = `${state.currentIndex + 1} / ${state.playlist.length}`;
+      document.getElementById('now-playing-avatar').innerHTML = renderArtistAvatarHtml(track.artistId);
+
+      renderTracklist();
+      initOrLoadYouTube(track.videoId, autoplay);
+    }
+
+    function pausePlaybackSilently() {
+      state.isPlaying = false;
+      updatePlayPauseUI();
+      try {
+        if (state.ytPlayer && typeof state.ytPlayer.pauseVideo === 'function') {
+          state.ytPlayer.pauseVideo();
+        }
+      } catch (e) {}
+    }
+
+    function togglePlayPause() {
+      if (!state.ytPlayer || typeof state.ytPlayer.getPlayerState !== 'function') {
+        if (state.playlist.length > 0) loadTrack(state.currentIndex, true);
+        return;
+      }
+      try {
+        const ps = state.ytPlayer.getPlayerState();
+        if (ps === YT.PlayerState.PLAYING) {
+          state.ytPlayer.pauseVideo();
+        } else {
+          state.ytPlayer.playVideo();
+        }
+      } catch (e) {}
+    }
+
+    function updatePlayPauseUI() {
+      document.getElementById('icon-play').classList.toggle('hidden', state.isPlaying);
+      document.getElementById('icon-pause').classList.toggle('hidden', !state.isPlaying);
+    }
+
+    function nextTrack() {
+      if (state.playlist.length === 0) return;
+      if (state.isShuffle && state.playlist.length > 1) {
+        let nextIdx = state.currentIndex;
+        while (nextIdx === state.currentIndex) {
+          nextIdx = Math.floor(Math.random() * state.playlist.length);
+        }
+        loadTrack(nextIdx, true);
+      } else {
+        loadTrack(state.currentIndex + 1, true);
+      }
+    }
+
+    function prevTrack() {
+      if (state.playlist.length === 0) return;
+      loadTrack(state.currentIndex - 1, true);
+    }
+
+    function toggleShuffle() {
+      state.isShuffle = !state.isShuffle;
+      const btn = document.getElementById('btn-shuffle');
+      btn.innerHTML = `<span aria-hidden="true">🔀</span><span>隨機播放：${state.isShuffle ? '開' : '關'}</span>`;
+      btn.className = state.isShuffle
+        ? 'min-h-[48px] px-4 rounded-2xl bg-am-red text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-sm transition-all'
+        : 'min-h-[48px] px-4 rounded-2xl bg-white hover:bg-gray-50 border border-black/[0.08] font-bold text-sm sm:text-base text-am-ink flex items-center justify-center gap-2 transition-all';
+    }
+
+    function toggleRepeatOne() {
+      state.isRepeatOne = !state.isRepeatOne;
+      const btn = document.getElementById('btn-repeat');
+      btn.innerHTML = `<span aria-hidden="true">🔂</span><span>單曲循環：${state.isRepeatOne ? '開' : '關'}</span>`;
+      btn.className = state.isRepeatOne
+        ? 'min-h-[48px] px-4 rounded-2xl bg-am-red text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-sm transition-all'
+        : 'min-h-[48px] px-4 rounded-2xl bg-white hover:bg-gray-50 border border-black/[0.08] font-bold text-sm sm:text-base text-am-ink flex items-center justify-center gap-2 transition-all';
+    }
+
+    function setVolume(val) {
+      const v = Math.max(0, Math.min(100, parseInt(val, 10) || 0));
+      state.volume = v;
+      document.getElementById('volume-slider').value = v;
+      document.getElementById('volume-pct').textContent = `${v}%`;
+      try {
+        if (state.ytPlayer && typeof state.ytPlayer.setVolume === 'function') {
+          state.ytPlayer.setVolume(v);
+        }
+      } catch (e) {}
+    }
+
+    function adjustVolume(delta) {
+      setVolume(state.volume + delta);
+    }
+
+    /* =========================================================================
+       9. SLEEP TIMER
+       ========================================================================= */
+    function setSleepTimer(minutes) {
+      clearInterval(state.sleepIntervalId);
+      state.sleepIntervalId = null;
+
+      document.querySelectorAll('.sleep-pill').forEach((btn) => {
+        const m = parseInt(btn.getAttribute('data-sleep'), 10);
+        if (m === minutes) {
+          btn.className = 'sleep-pill min-h-[48px] rounded-xl font-bold text-sm transition-all bg-am-red text-white shadow-sm';
+        } else {
+          btn.className = 'sleep-pill min-h-[48px] rounded-xl font-bold text-sm transition-all bg-white text-am-ink border border-black/[0.08]';
+        }
+      });
+
+      const cdEl = document.getElementById('sleep-countdown');
+      if (minutes <= 0) {
+        state.sleepSecondsLeft = 0;
+        cdEl.textContent = '未開啟';
+        cdEl.className = 'text-sm sm:text-base font-black text-am-sub';
+        return;
+      }
+
+      state.sleepSecondsLeft = minutes * 60;
+      cdEl.className = 'text-sm sm:text-base font-black text-am-red';
+      updateSleepDisplay();
+
+      state.sleepIntervalId = setInterval(() => {
+        state.sleepSecondsLeft -= 1;
+        if (state.sleepSecondsLeft <= 0) {
+          clearInterval(state.sleepIntervalId);
+          state.sleepIntervalId = null;
+          cdEl.textContent = '已定時暫停';
+          pausePlaybackSilently();
+          showToast('🌙 睡眠定時時間到，已為你自動暫停播歌，早唞！');
+        } else {
+          updateSleepDisplay();
+        }
+      }, 1000);
+
+      showToast(`🌙 已設定 ${minutes} 分鐘後自動暫停播歌。`);
+    }
+
+    function updateSleepDisplay() {
+      const mm = String(Math.floor(state.sleepSecondsLeft / 60)).padStart(2, '0');
+      const ss = String(state.sleepSecondsLeft % 60).padStart(2, '0');
+      document.getElementById('sleep-countdown').textContent = `剩餘 ${mm}:${ss}`;
+    }
+
+    /* =========================================================================
+       10. UP NEXT TRACKLIST RENDERER
+       ========================================================================= */
+    function renderTracklist() {
+      const container = document.getElementById('tracklist-container');
+      document.getElementById('queue-count-label').textContent = `${state.playlist.length} 首`;
+
+      container.innerHTML = state.playlist.map((track, idx) => {
+        const isCurrent = idx === state.currentIndex;
+        const ytWatchUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(track.videoId)}`;
+        const ytSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(track.artist + ' ' + track.title)}`;
+
+        return `
+          <div class="rounded-2xl p-3 transition-all border ${isCurrent ? 'bg-white border-am-red/40 shadow-md' : 'bg-white/75 hover:bg-white border-black/[0.06]'}">
+            <div class="flex items-center gap-3">
+              <!-- Play Track Click Area -->
+              <button
+                type="button"
+                onclick="loadTrack(${idx}, true)"
+                class="flex items-center gap-3 flex-1 min-w-0 text-left min-h-[48px]"
+              >
+                <div class="relative w-12 h-12 rounded-full overflow-hidden border border-black/[0.08] shrink-0">
+                  ${renderArtistAvatarHtml(track.artistId)}
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-2">
+                    <span class="text-base font-extrabold truncate ${isCurrent ? 'text-am-red' : 'text-am-ink'}">${track.title}</span>
+                    ${isCurrent ? `
+                      <span class="inline-flex items-end gap-[2.5px] h-4 shrink-0 ${state.isPlaying ? '' : 'eq-paused'}" aria-label="播放中">
+                        <span class="eq-bar h-3"></span>
+                        <span class="eq-bar h-4"></span>
+                        <span class="eq-bar h-2.5"></span>
+                      </span>
+                    ` : ''}
+                  </div>
+                  <div class="text-xs sm:text-sm font-semibold text-am-sub truncate">${track.artist}・${track.year}</div>
+                </div>
+              </button>
+
+              <!-- Compact YouTube Links -->
+              <div class="flex flex-col gap-1 shrink-0">
+                <a href="${ytWatchUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-[#FA243C]/10 hover:bg-[#FA243C]/20 text-am-red text-xs font-extrabold text-center transition-colors">YouTube</a>
+                <a href="${ytSearchUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-am-surface hover:bg-gray-200 text-am-sub text-xs font-bold text-center transition-colors">搵其他片</a>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* =========================================================================
+       11. FAVORITES (LOCALSTORAGE) MODAL
+       ========================================================================= */
+    function getFavorites() {
+      try {
+        const raw = localStorage.getItem(STORAGE_FAV_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveFavorites(list) {
+      try {
+        localStorage.setItem(STORAGE_FAV_KEY, JSON.stringify(list));
+      } catch (e) {}
+      updateFavBadge();
+    }
+
+    function updateFavBadge() {
+      const badge = document.getElementById('fav-count-badge');
+      if (badge) badge.textContent = getFavorites().length;
+    }
+
+    function saveCurrentPlaylistToFavorites() {
+      if (state.playlist.length === 0) {
+        showToast('目前未有可收藏嘅歌單。');
+        return;
+      }
+      const mood = MOODS.find((m) => m.id === state.selectedMoodId) || MOODS[0];
+      const artistIds = Array.from(state.selectedArtistIds);
+      const artistNames = artistIds.map((id) => (ARTISTS.find((a) => a.id === id) || {}).name).filter(Boolean);
+
+      const newItem = {
+        id: 'fav_' + Date.now(),
+        createdAt: new Date().toLocaleDateString('zh-HK'),
+        moodId: mood.id,
+        moodTitle: `${mood.emoji} ${mood.title}`,
+        artistIds: artistIds,
+        artistNames: artistNames.join('、'),
+        trackCount: state.playlist.length,
+      };
+
+      const list = getFavorites();
+      list.unshift(newItem);
+      saveFavorites(list.slice(0, 15));
+      showToast('❤️ 已收藏到「我的最愛」，隨時可以再聽！');
+    }
+
+    function openFavoritesModal() {
+      renderFavoritesList();
+      document.getElementById('favorites-modal').classList.remove('hidden');
+    }
+
+    function closeFavoritesModal() {
+      document.getElementById('favorites-modal').classList.add('hidden');
+    }
+
+    function renderFavoritesList() {
+      const list = getFavorites();
+      const container = document.getElementById('favorites-list');
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-10 text-am-sub">
+            <div class="text-4xl mb-3">🎵</div>
+            <div class="text-lg font-bold text-am-ink">暫時未有收藏歌單</div>
+            <p class="text-sm mt-1">播緊歌嘅時候撳「❤️ 收藏歌單」，就會儲存喺呢度。</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = list.map((item) => `
+        <div class="p-4 rounded-2xl bg-am-surface border border-black/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="text-xs font-extrabold text-am-red">${item.moodTitle}・${item.trackCount} 首・${item.createdAt}</div>
+            <div class="text-base font-black text-am-ink mt-0.5 truncate">${item.artistNames}</div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="replayFavorite('${item.id}')" class="min-h-[44px] px-4 rounded-full bg-am-red hover:bg-am-red-hover text-white font-extrabold text-sm transition-colors">▶ 即刻播</button>
+            <button type="button" onclick="deleteFavorite('${item.id}')" class="min-h-[44px] px-3.5 rounded-full bg-white hover:bg-gray-100 border border-black/[0.1] text-am-sub font-bold text-sm transition-colors">刪除</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function replayFavorite(favId) {
+      const item = getFavorites().find((f) => f.id === favId);
+      if (!item) return;
+      state.selectedMoodId = item.moodId;
+      state.selectedArtistIds = new Set(item.artistIds);
+      const customInput = document.getElementById('custom-artist-input');
+      if (customInput) customInput.value = '';
+      renderMoods();
+      renderArtists();
+      closeFavoritesModal();
+      generateAndPlay();
+    }
+
+    function deleteFavorite(favId) {
+      const list = getFavorites().filter((f) => f.id !== favId);
+      saveFavorites(list);
+      renderFavoritesList();
+      showToast('已刪除該收藏歌單。');
+    }
+  </script>
+</body>
+</html>
