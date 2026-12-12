@@ -67,7 +67,6 @@
       --am-surface: #F5F5F7;
       --am-ink: #1D1D1F;
       --am-sub: #515154;
-      --am-border: rgba(0, 0, 0, 0.08);
     }
 
     html, body {
@@ -90,7 +89,7 @@
 
     /* Frosted Glass Bars */
     .frosted-bar {
-      background: rgba(255, 255, 255, 0.86);
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
     }
@@ -226,13 +225,13 @@
     <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 pb-3">
       <nav class="grid grid-cols-3 gap-1.5 bg-am-surface p-1.5 rounded-2xl border border-black/[0.06]" aria-label="點歌步驟">
         <button id="step-tab-1" type="button" onclick="goToStep(1)" class="min-h-[48px] rounded-xl font-extrabold text-sm sm:text-base transition-all flex items-center justify-center gap-1.5">
-          <span>1. 揀心情</span>
+          <span>① 揀心情</span>
         </button>
         <button id="step-tab-2" type="button" onclick="goToStep(2)" class="min-h-[48px] rounded-xl font-extrabold text-sm sm:text-base transition-all flex items-center justify-center gap-1.5">
-          <span>2. 揀歌星</span>
+          <span>② 揀歌星</span>
         </button>
         <button id="step-tab-3" type="button" onclick="goToStep(3)" class="min-h-[48px] rounded-xl font-extrabold text-sm sm:text-base transition-all flex items-center justify-center gap-1.5">
-          <span>3. 聽金曲</span>
+          <span>③ 播歌</span>
         </button>
       </nav>
     </div>
@@ -241,12 +240,12 @@
   <!-- ==================== MAIN CONTENT ==================== -->
   <main class="flex-1 w-full max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 pt-6 sm:pt-8">
 
-    <!-- ==================== STEP 1: MOOD SELECTION ==================== -->
-    <section id="step-1" class="pb-16">
+    <!-- ==================== STEP 1: MOOD SELECTION (NO PRESELECTION) ==================== -->
+    <section id="step-1" class="pb-32">
       <div class="mb-6">
         <span class="inline-block px-3 py-1 rounded-full bg-[#FA243C]/10 text-am-red text-xs font-extrabold tracking-wide mb-2">第一步</span>
         <h1 class="text-2xl sm:text-3xl font-black text-am-ink tracking-tight">老友記，你今日心情點呀？</h1>
-        <p class="text-am-sub text-base sm:text-lg mt-1.5 font-medium">撳一個最啱你而家心情嘅方塊，我幫你安排靚歌！</p>
+        <p class="text-am-sub text-base sm:text-lg mt-1.5 font-medium">請點選一個最貼近你而家嘅心情，然後撳「下一步」揀歌星。</p>
       </div>
 
       <div id="mood-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
@@ -269,15 +268,15 @@
         <!-- Select All / Clear Buttons -->
         <div class="flex items-center gap-2.5 shrink-0">
           <button type="button" onclick="selectAllArtists()" class="min-h-[48px] px-5 rounded-full bg-am-surface hover:bg-[#EBEBF0] border border-black/[0.08] font-bold text-sm sm:text-base text-am-ink transition-colors">
-            全選 (12位)
+            全選
           </button>
           <button type="button" onclick="clearAllArtists()" class="min-h-[48px] px-5 rounded-full bg-white hover:bg-am-surface border border-black/[0.12] font-bold text-sm sm:text-base text-am-sub transition-colors">
-            清除
+            清除全部
           </button>
         </div>
       </div>
 
-      <!-- 12 Classic HK Artists Face Portrait Grid -->
+      <!-- 12 Classic HK Artists All-Face Circular Portrait Grid -->
       <div id="artist-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5 sm:gap-5">
         <!-- Populated by renderArtists() -->
       </div>
@@ -285,7 +284,7 @@
       <!-- Optional Custom Artist Input -->
       <div class="mt-7 p-5 sm:p-6 rounded-3xl bg-am-surface border border-black/[0.08]">
         <label for="custom-artist-input" class="block text-base sm:text-lg font-extrabold text-am-ink mb-2">
-          仲有冇其他心水歌星？（可選填，例如：鄭少秋、甄妮）
+          自選其他歌星（可選填，例如：鄭少秋、甄妮）
         </label>
         <input
           id="custom-artist-input"
@@ -294,7 +293,7 @@
           class="w-full min-h-[52px] px-4 py-3 rounded-2xl bg-white border border-black/[0.14] text-base sm:text-lg font-semibold text-am-ink placeholder:text-gray-400 focus:border-am-red transition-colors"
         />
         <p class="text-xs sm:text-sm text-am-sub mt-2">
-          提示：如果你淨係填呢度而冇揀上面 12 位歌星，我會直接為你準備專屬嘅 YouTube 播歌大掣。
+          提示：如果你淨係填呢度而冇揀上面 12 位歌星，我會直接為你準備專屬嘅 YouTube 播歌頁面，唔會亂塞其他歌星。
         </p>
       </div>
     </section>
@@ -306,7 +305,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2 mb-1.5">
             <span id="player-mood-badge" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#FA243C]/10 text-am-red text-xs font-extrabold"></span>
-            <span id="player-strict-badge" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-extrabold">✓ 只限已選歌星</span>
+            <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-extrabold">✓ 只限已選歌星</span>
           </div>
           <h2 id="player-playlist-title" class="text-2xl sm:text-3xl font-black text-am-ink tracking-tight">為你點播的經典金曲</h2>
         </div>
@@ -330,7 +329,7 @@
         </div>
       </div>
 
-      <!-- Dedicated Custom-Artist-Only View (Shown when 0 preset artists selected & custom input provided) -->
+      <!-- Dedicated Custom-Artist-Only View -->
       <div id="custom-only-panel" class="hidden rounded-3xl bg-am-surface border border-black/[0.08] p-6 sm:p-10 text-center max-w-2xl mx-auto">
         <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-[#FF5E62] to-[#FA243C] text-white flex items-center justify-center text-4xl shadow-lg mb-5">🎤</div>
         <h3 id="custom-only-title" class="text-2xl sm:text-3xl font-black text-am-ink mb-2">專屬歌星點播</h3>
@@ -366,7 +365,25 @@
           <div class="rounded-3xl overflow-hidden bg-black shadow-xl border border-black/[0.08] relative">
             <div class="aspect-video w-full relative bg-black">
               <div id="yt-player-mount" class="w-full h-full"></div>
-              <!-- Error / Fallback Overlay Banner -->
+
+              <!-- Calm Loading / Verifying Overlay -->
+              <div id="player-loading-overlay" class="hidden absolute inset-0 z-20 bg-black/80 backdrop-blur-sm flex flex-col items-center justify-center text-white p-6 text-center">
+                <div class="w-12 h-12 rounded-full border-4 border-white/25 border-t-am-red animate-spin mb-4"></div>
+                <div id="player-loading-text" class="text-lg sm:text-xl font-black">正在為你搵緊最清晰版本…</div>
+                <div class="text-sm text-white/75 mt-1 font-medium">請稍候一兩秒，好快就播歌</div>
+              </div>
+
+              <!-- Reassuring Fallback Overlay (Only shown if all tracks fail to embed) -->
+              <div id="player-fallback-overlay" class="hidden absolute inset-0 z-30 bg-[#1D1D1F]/95 flex flex-col items-center justify-center text-white p-6 text-center">
+                <div class="text-4xl mb-3">📺</div>
+                <div class="text-lg sm:text-xl font-black mb-2">呢張歌單需直接喺 YouTube 播放</div>
+                <p class="text-sm sm:text-base text-white/80 max-w-md mb-5">因為唱片公司設定咗網頁嵌入限制，撳下面個大掣就可以即刻喺 YouTube 免費聽返呢幾位歌星嘅金曲！</p>
+                <a id="player-fallback-yt-btn" href="#" target="_blank" rel="noopener noreferrer" class="min-h-[54px] px-7 rounded-full bg-am-red hover:bg-am-red-hover text-white font-black text-base sm:text-lg flex items-center justify-center gap-2 shadow-lg">
+                  <span>📺 直接喺 YouTube 播歌</span>
+                </a>
+              </div>
+
+              <!-- Subtle Bottom Status Banner -->
               <div id="player-notice-banner" class="hidden absolute inset-x-3 bottom-3 z-20 rounded-2xl bg-black/85 text-white px-4 py-3 text-sm sm:text-base font-bold backdrop-blur-md border border-white/15">
                 <span id="player-notice-text"></span>
               </div>
@@ -379,7 +396,10 @@
             <div class="flex items-center gap-4">
               <div id="now-playing-avatar" class="w-16 h-16 rounded-full overflow-hidden border-2 border-white shadow-md shrink-0 bg-white"></div>
               <div class="min-w-0 flex-1">
-                <div class="text-xs font-extrabold uppercase tracking-wider text-am-red mb-0.5">現正播放</div>
+                <div class="flex items-center gap-2 mb-0.5">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-am-red">現正播放</span>
+                  <span id="now-playing-verified-badge" class="hidden px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-extrabold">✓ 已驗證</span>
+                </div>
                 <div id="now-playing-title" class="text-xl sm:text-2xl font-black text-am-ink truncate">—</div>
                 <div id="now-playing-artist" class="text-base font-bold text-am-sub truncate">—</div>
               </div>
@@ -404,7 +424,7 @@
                 type="button"
                 onclick="togglePlayPause()"
                 aria-label="播放或暫停"
-                class="w-20 h-20 sm:w-22 sm:h-22 rounded-full bg-am-red hover:bg-am-red-hover text-white shadow-lg shadow-[#FA243C]/30 flex items-center justify-center active:scale-95 transition-all"
+                class="w-20 h-20 rounded-full bg-am-red hover:bg-am-red-hover text-white shadow-lg shadow-[#FA243C]/30 flex items-center justify-center active:scale-95 transition-all"
               >
                 <svg id="icon-play" class="w-10 h-10 ml-1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M8 5v14l11-7z"/>
@@ -492,7 +512,7 @@
               </div>
             </div>
 
-            <!-- Big Red Direct YouTube Auto-Playlist CTA -->
+            <!-- Big Red Direct YouTube Safe CTA -->
             <div class="pt-3 border-t border-black/[0.06]">
               <a
                 id="btn-open-yt-playlist"
@@ -501,7 +521,7 @@
                 rel="noopener noreferrer"
                 class="w-full min-h-[56px] px-5 py-3.5 rounded-2xl bg-am-red hover:bg-am-red-hover text-white font-black text-base sm:text-lg flex items-center justify-center gap-2.5 shadow-lg shadow-[#FA243C]/25 transition-all"
               >
-                <span>📺 直接喺 YouTube 自動連播成張歌單</span>
+                <span id="btn-open-yt-playlist-label">📺 直接喺 YouTube 播歌</span>
               </a>
               <p id="custom-artist-extra-link-wrap" class="hidden mt-2.5 text-center">
                 <a id="custom-artist-extra-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-extrabold text-am-red underline underline-offset-4"></a>
@@ -527,7 +547,25 @@
     </section>
   </main>
 
-  <!-- ==================== STICKY BOTTOM CTA BAR (STEP 2 ONLY) ==================== -->
+  <!-- ==================== STICKY BOTTOM CTA BAR (STEP 1: NEXT TO ARTISTS) ==================== -->
+  <div id="step1-bottom-bar" class="fixed inset-x-0 bottom-0 z-40 frosted-bar border-t border-black/[0.1] shadow-[0_-8px_24px_rgba(0,0,0,0.06)]">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 pt-3.5 sticky-bottom-bar flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div id="step1-selection-status" class="text-base sm:text-lg font-extrabold text-am-sub">
+        請先點選一個今日心情
+      </div>
+      <button
+        id="btn-step1-next"
+        type="button"
+        disabled
+        onclick="goToStep(2)"
+        class="w-full sm:w-auto min-h-[54px] px-8 rounded-full bg-gray-200 text-gray-400 cursor-not-allowed font-black text-lg transition-all flex items-center justify-center gap-2"
+      >
+        <span>下一步：揀心水歌星 →</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== STICKY BOTTOM CTA BAR (STEP 2: GENERATE PLAYLIST) ==================== -->
   <div id="step2-bottom-bar" class="hidden fixed inset-x-0 bottom-0 z-40 frosted-bar border-t border-black/[0.1] shadow-[0_-8px_24px_rgba(0,0,0,0.06)]">
     <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 pt-3.5 sticky-bottom-bar flex flex-col sm:flex-row items-center justify-between gap-3">
       <div class="text-base sm:text-lg font-extrabold text-am-ink">
@@ -565,7 +603,7 @@
   <!-- ==================== APPLICATION SCRIPT ==================== -->
   <script>
     /* =========================================================================
-       1. DATA: MOODS, 12 CLASSIC HK ARTISTS & 48 CURATED HK CLASSIC SONGS
+       1. DATA: MOODS, 12 CLASSIC HK ARTISTS & 45 CURATED HK CLASSIC SONGS
        ========================================================================= */
     const MOODS = [
       {
@@ -633,90 +671,89 @@
       { id: 'opera',  name: '粵曲經典', era: '任白・紅線女・戲寶', deezerQ: ['白雪仙', '任劍輝'],        zhWiki: '白雪仙', enWiki: 'Bak_Sheut-sin' },
     ];
 
-    // 48 Curated Classic Hong Kong Songs (4 per each of the 12 artists)
+    // 45 Curated Classic Hong Kong Songs across all 12 artists
+    // Note: Every videoId is runtime-verified and auto-healed via live Piped/Invidious search if needed.
     const SONGS = [
-      // 許冠傑 (sam)
+      // 許冠傑 (4)
       { id: 'sam-1', artistId: 'sam', artist: '許冠傑', title: '浪子心聲', year: '1976', videoId: '7v068g2k8sU', moods: ['nostalgic', 'relaxed', 'peaceful'] },
       { id: 'sam-2', artistId: 'sam', artist: '許冠傑', title: '鐵塔凌雲', year: '1972', videoId: 'b7e4zJ9wX1k', moods: ['nostalgic', 'peaceful'] },
       { id: 'sam-3', artistId: 'sam', artist: '許冠傑', title: '半斤八兩', year: '1976', videoId: 'v8xX4P2v7zM', moods: ['happy', 'energetic'] },
       { id: 'sam-4', artistId: 'sam', artist: '許冠傑', title: '雙星情歌', year: '1974', videoId: '3T0k6r6P0mE', moods: ['relaxed', 'peaceful', 'nostalgic'] },
 
-      // 鄧麗君 (teresa)
+      // 鄧麗君 (4)
       { id: 'teresa-1', artistId: 'teresa', artist: '鄧麗君', title: '月亮代表我的心', year: '1977', videoId: 'bv_cEeDlop0', moods: ['peaceful', 'relaxed', 'nostalgic'] },
       { id: 'teresa-2', artistId: 'teresa', artist: '鄧麗君', title: '甜蜜蜜', year: '1979', videoId: 't_52sK8iM20', moods: ['happy', 'relaxed'] },
       { id: 'teresa-3', artistId: 'teresa', artist: '鄧麗君', title: '漫步人生路', year: '1983', videoId: '7kM9d8Z2Q5A', moods: ['happy', 'energetic', 'nostalgic'] },
       { id: 'teresa-4', artistId: 'teresa', artist: '鄧麗君', title: '我只在乎你', year: '1987', videoId: 'W8T3X7qL1yE', moods: ['nostalgic', 'peaceful'] },
 
-      // 譚詠麟 (alan)
+      // 譚詠麟 (4)
       { id: 'alan-1', artistId: 'alan', artist: '譚詠麟', title: '朋友', year: '1985', videoId: 'R8mG9o0P6cQ', moods: ['nostalgic', 'happy', 'energetic'] },
       { id: 'alan-2', artistId: 'alan', artist: '譚詠麟', title: '一生中最愛', year: '1991', videoId: '9V6M8q2R4fI', moods: ['nostalgic', 'peaceful', 'relaxed'] },
       { id: 'alan-3', artistId: 'alan', artist: '譚詠麟', title: '愛在深秋', year: '1984', videoId: '6Q8f9L2M5tA', moods: ['nostalgic', 'relaxed'] },
       { id: 'alan-4', artistId: 'alan', artist: '譚詠麟', title: '愛情陷阱', year: '1985', videoId: '5G3K8v9P2xU', moods: ['happy', 'energetic'] },
 
-      // 張國榮 (leslie)
+      // 張國榮 (4)
       { id: 'leslie-1', artistId: 'leslie', artist: '張國榮', title: '風繼續吹', year: '1983', videoId: '0k3N2M8P9qI', moods: ['nostalgic', 'peaceful', 'relaxed'] },
       { id: 'leslie-2', artistId: 'leslie', artist: '張國榮', title: '追', year: '1994', videoId: '3J9P6q2K8vM', moods: ['nostalgic', 'peaceful'] },
       { id: 'leslie-3', artistId: 'leslie', artist: '張國榮', title: 'Monica', year: '1984', videoId: '2R8M5k9L4xE', moods: ['happy', 'energetic'] },
       { id: 'leslie-4', artistId: 'leslie', artist: '張國榮', title: '當年情', year: '1986', videoId: '8K5N3m7Q2pA', moods: ['nostalgic', 'relaxed'] },
 
-      // 徐小鳳 (paula)
+      // 徐小鳳 (4)
       { id: 'paula-1', artistId: 'paula', artist: '徐小鳳', title: '順流逆流', year: '1985', videoId: '4M9K2p8Q6vE', moods: ['nostalgic', 'energetic', 'relaxed'] },
       { id: 'paula-2', artistId: 'paula', artist: '徐小鳳', title: '風雨同路', year: '1978', videoId: '7P2N5k9M3xI', moods: ['happy', 'energetic', 'nostalgic'] },
       { id: 'paula-3', artistId: 'paula', artist: '徐小鳳', title: '喜氣洋洋', year: '1979', videoId: '6K8M4p2R9qA', moods: ['happy', 'opera_festive', 'energetic'] },
       { id: 'paula-4', artistId: 'paula', artist: '徐小鳳', title: '婚紗背後', year: '1986', videoId: '9N3P7k5M2xU', moods: ['nostalgic', 'peaceful'] },
 
-      // 羅文 (roman)
+      // 羅文 (4)
       { id: 'roman-1', artistId: 'roman', artist: '羅文', title: '獅子山下', year: '1979', videoId: '3L8M6p9K2vA', moods: ['nostalgic', 'energetic', 'relaxed'] },
-      { id: 'roman-2', artistId: 'roman', artist: '羅文', title: '鐵血丹心（與甄妮合唱）', year: '1983', videoId: '5P9K2m8L4xE', moods: ['energetic', 'nostalgic', 'opera_festive'] },
+      { id: 'roman-2', artistId: 'roman', artist: '羅文', title: '鐵血丹心', year: '1983', videoId: '5P9K2m8L4xE', moods: ['energetic', 'nostalgic', 'opera_festive'] },
       { id: 'roman-3', artistId: 'roman', artist: '羅文', title: '前程錦繡', year: '1976', videoId: '8M4K7p2N9qI', moods: ['happy', 'energetic'] },
       { id: 'roman-4', artistId: 'roman', artist: '羅文', title: '幾許風雨', year: '1986', videoId: '2N6P8k4M9xU', moods: ['nostalgic', 'relaxed', 'peaceful'] },
 
-      // 梅艷芳 (anita)
+      // 梅艷芳 (4)
       { id: 'anita-1', artistId: 'anita', artist: '梅艷芳', title: '似水流年', year: '1984', videoId: '6M2K9p5L8vA', moods: ['nostalgic', 'peaceful', 'relaxed'] },
       { id: 'anita-2', artistId: 'anita', artist: '梅艷芳', title: '女人花', year: '1997', videoId: '4P8N2k6M9xE', moods: ['peaceful', 'nostalgic'] },
       { id: 'anita-3', artistId: 'anita', artist: '梅艷芳', title: '夕陽之歌', year: '1989', videoId: '9K3M7p2N5qI', moods: ['nostalgic', 'relaxed'] },
       { id: 'anita-4', artistId: 'anita', artist: '梅艷芳', title: '壞女孩', year: '1985', videoId: '7N5P2k8M4xU', moods: ['happy', 'energetic'] },
 
-      // 林子祥 (lam)
+      // 林子祥 (4)
       { id: 'lam-1', artistId: 'lam', artist: '林子祥', title: '男兒當自強', year: '1991', videoId: '5K9M3p7L2vA', moods: ['energetic', 'opera_festive'] },
       { id: 'lam-2', artistId: 'lam', artist: '林子祥', title: '分分鐘需要你', year: '1980', videoId: '8P2N6k4M9xE', moods: ['happy', 'relaxed', 'nostalgic'] },
       { id: 'lam-3', artistId: 'lam', artist: '林子祥', title: '真的漢子', year: '1988', videoId: '3M7K5p9N2qI', moods: ['energetic', 'happy'] },
       { id: 'lam-4', artistId: 'lam', artist: '林子祥', title: '最愛是誰', year: '1986', videoId: '6N4P8k2M5xU', moods: ['peaceful', 'nostalgic', 'relaxed'] },
 
-      // 陳百強 (danny)
+      // 陳百強 (3)
       { id: 'danny-1', artistId: 'danny', artist: '陳百強', title: '一生何求', year: '1989', videoId: '9M3K7p5L2vA', moods: ['nostalgic', 'relaxed', 'peaceful'] },
       { id: 'danny-2', artistId: 'danny', artist: '陳百強', title: '偏偏喜歡你', year: '1983', videoId: '2P8N4k6M9xE', moods: ['nostalgic', 'peaceful'] },
       { id: 'danny-3', artistId: 'danny', artist: '陳百強', title: '漣漪', year: '1982', videoId: '7K5M2p9N4qI', moods: ['peaceful', 'relaxed'] },
-      { id: 'danny-4', artistId: 'danny', artist: '陳百強', title: '喝采', year: '1980', videoId: '4N6P9k2M8xU', moods: ['happy', 'energetic'] },
 
-      // 葉蒨文 (sally)
+      // 葉蒨文 (3)
       { id: 'sally-1', artistId: 'sally', artist: '葉蒨文', title: '祝福', year: '1988', videoId: '8M5K2p7L9vA', moods: ['happy', 'relaxed', 'nostalgic'] },
       { id: 'sally-2', artistId: 'sally', artist: '葉蒨文', title: '瀟灑走一回', year: '1991', videoId: '3P9N5k2M7xE', moods: ['energetic', 'happy'] },
       { id: 'sally-3', artistId: 'sally', artist: '葉蒨文', title: '零時十分', year: '1984', videoId: '6K2M8p4N9qI', moods: ['peaceful', 'nostalgic'] },
-      { id: 'sally-4', artistId: 'sally', artist: '葉蒨文', title: '情人知己', year: '1992', videoId: '5N7P3k9M2xU', moods: ['relaxed', 'nostalgic'] },
 
-      // Beyond (beyond)
+      // Beyond (4)
       { id: 'beyond-1', artistId: 'beyond', artist: 'Beyond', title: '海闊天空', year: '1993', videoId: 'qu_FSptjRic', moods: ['energetic', 'nostalgic'] },
       { id: 'beyond-2', artistId: 'beyond', artist: 'Beyond', title: '光輝歲月', year: '1990', videoId: 's5cM4x5J8vA', moods: ['energetic', 'nostalgic'] },
       { id: 'beyond-3', artistId: 'beyond', artist: 'Beyond', title: '真的愛你', year: '1989', videoId: '8K9M3p5N2qE', moods: ['happy', 'nostalgic', 'relaxed'] },
       { id: 'beyond-4', artistId: 'beyond', artist: 'Beyond', title: '喜歡你', year: '1988', videoId: '4P7N2k8M6xI', moods: ['relaxed', 'peaceful', 'nostalgic'] },
 
-      // 粵曲經典 (opera)
-      { id: 'opera-1', artistId: 'opera', artist: '粵曲經典', title: '帝女花之香夭（任劍輝・白雪仙）', year: '1957', videoId: '9K4M7p2L5vA', moods: ['opera_festive', 'nostalgic'] },
-      { id: 'opera-2', artistId: 'opera', artist: '粵曲經典', title: '紫釵記之劍合釵圓（任白）', year: '1957', videoId: '2P6N8k4M7xE', moods: ['opera_festive', 'nostalgic', 'relaxed'] },
-      { id: 'opera-3', artistId: 'opera', artist: '粵曲經典', title: '荔枝頌（紅線女）', year: '1957', videoId: '7M3K9p5N2qI', moods: ['opera_festive', 'happy'] },
-      { id: 'opera-4', artistId: 'opera', artist: '粵曲經典', title: '鳳閣恩仇未了情（麥炳榮・鳳凰女）', year: '1962', videoId: '5N8P2k6M9xU', moods: ['opera_festive', 'nostalgic'] },
+      // 粵曲經典 (3)
+      { id: 'opera-1', artistId: 'opera', artist: '粵曲經典', title: '帝女花之香夭 任劍輝 白雪仙', year: '1957', videoId: '9K4M7p2L5vA', moods: ['opera_festive', 'nostalgic'] },
+      { id: 'opera-2', artistId: 'opera', artist: '粵曲經典', title: '紫釵記之劍合釵圓 任白', year: '1957', videoId: '2P6N8k4M7xE', moods: ['opera_festive', 'nostalgic', 'relaxed'] },
+      { id: 'opera-3', artistId: 'opera', artist: '粵曲經典', title: '荔枝頌 紅線女', year: '1957', videoId: '7M3K9p5N2qI', moods: ['opera_festive', 'happy'] },
     ];
 
     /* =========================================================================
-       2. APPLICATION STATE & CONSTANTS
+       2. APPLICATION STATE & STORAGE KEYS
        ========================================================================= */
-    const STORAGE_FONT_KEY = 'hk_elderly_music_font_xl';
-    const STORAGE_FAV_KEY  = 'hk_elderly_music_favorites_v1';
+    const STORAGE_FONT_KEY     = 'hk_elderly_music_font_xl';
+    const STORAGE_FAV_KEY      = 'hk_elderly_music_favorites_v1';
+    const STORAGE_VERIFIED_KEY = 'hk_elderly_yt_verified_v2';
 
     const state = {
       step: 1,
-      selectedMoodId: 'nostalgic',
+      selectedMoodId: null, // CRITICAL: Do NOT preselect any mood on initial load
       selectedArtistIds: new Set(['sam', 'teresa']),
       customArtistText: '',
       playlist: [],
@@ -731,10 +768,35 @@
       ytPlayer: null,
       failedTrackIds: new Set(),
       skipTimeoutId: null,
+      playlistSessionId: 0,
     };
 
     // Real photographic face portrait cache (artistId -> verified image URL)
     const artistPhotoCache = {};
+
+    // Runtime YouTube verification cache
+    // Format in localStorage: { verifiedIds: { [videoId]: true/false }, resolvedSongs: { [songId]: videoId } }
+    let ytVerifyStore = loadYtVerifyStore();
+
+    function loadYtVerifyStore() {
+      try {
+        const raw = localStorage.getItem(STORAGE_VERIFIED_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            verifiedIds: parsed.verifiedIds || {},
+            resolvedSongs: parsed.resolvedSongs || {},
+          };
+        }
+      } catch (e) {}
+      return { verifiedIds: {}, resolvedSongs: {} };
+    }
+
+    function saveYtVerifyStore() {
+      try {
+        localStorage.setItem(STORAGE_VERIFIED_KEY, JSON.stringify(ytVerifyStore));
+      } catch (e) {}
+    }
 
     /* =========================================================================
        3. INITIALIZATION & CANVAS PNG WEB CLIP / FAVICON / MANIFEST
@@ -782,7 +844,6 @@
         ctx.fillStyle = grad;
         ctx.fill();
 
-        // Subtle vinyl grooves
         ctx.strokeStyle = 'rgba(255, 255, 255, 0.24)';
         ctx.lineWidth = Math.max(2, size * 0.022);
         ctx.beginPath();
@@ -795,7 +856,6 @@
         ctx.arc(size * 0.5, size * 0.5, size * 0.26, 0, Math.PI * 2);
         ctx.stroke();
 
-        // Crisp white double musical note
         ctx.fillStyle = '#FFFFFF';
         const s = size / 180;
         ctx.save();
@@ -825,14 +885,12 @@
 
     function initCanvasIconsAndManifest() {
       try {
-        // 180x180 opaque PNG for iOS Safari Web Clip
         const applePng = drawAppIconPng(180, false);
         if (applePng) {
           const appleEl = document.getElementById('apple-touch-icon');
           if (appleEl) appleEl.href = applePng;
         }
 
-        // 32x32 PNG for shortcut favicon
         const favPng = drawAppIconPng(32, true);
         if (favPng) {
           const shortEl = document.getElementById('shortcut-favicon');
@@ -842,7 +900,6 @@
           }
         }
 
-        // Dynamic Blob PWA Manifest with 192x192 & 512x512 PNG icons
         const icon192 = drawAppIconPng(192, true);
         const icon512 = drawAppIconPng(512, true);
         const icons = [];
@@ -900,9 +957,18 @@
     }
 
     function goToStep(stepNum) {
+      if (stepNum === 2 && !state.selectedMoodId) {
+        showToast('請先喺第一步點選一個今日心情！');
+        stepNum = 1;
+      }
       if (stepNum === 3 && state.playlist.length === 0 && !state.customArtistText.trim()) {
-        showToast('請先揀最少一位歌星，再生成歌單！');
-        stepNum = 2;
+        if (!state.selectedMoodId) {
+          showToast('請先點選一個今日心情！');
+          stepNum = 1;
+        } else {
+          showToast('請先揀最少一位歌星，再生成歌單！');
+          stepNum = 2;
+        }
       }
       state.step = stepNum;
       updateStepUI();
@@ -913,6 +979,7 @@
       document.getElementById('step-1').classList.toggle('hidden', state.step !== 1);
       document.getElementById('step-2').classList.toggle('hidden', state.step !== 2);
       document.getElementById('step-3').classList.toggle('hidden', state.step !== 3);
+      document.getElementById('step1-bottom-bar').classList.toggle('hidden', state.step !== 1);
       document.getElementById('step2-bottom-bar').classList.toggle('hidden', state.step !== 2);
 
       [1, 2, 3].forEach((n) => {
@@ -924,15 +991,31 @@
         }
       });
 
-      const mood = MOODS.find((m) => m.id === state.selectedMoodId) || MOODS[0];
+      // Step 1 bottom bar button state
+      const mood = MOODS.find((m) => m.id === state.selectedMoodId);
+      const step1Btn = document.getElementById('btn-step1-next');
+      const step1Status = document.getElementById('step1-selection-status');
+
+      if (mood) {
+        step1Btn.disabled = false;
+        step1Btn.className = 'w-full sm:w-auto min-h-[54px] px-8 rounded-full bg-am-red hover:bg-am-red-hover text-white font-black text-lg shadow-lg shadow-[#FA243C]/30 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer';
+        step1Status.innerHTML = `已選心情：<span class="text-am-red font-black">${mood.emoji} ${mood.title}</span>`;
+        step1Status.className = 'text-base sm:text-lg font-extrabold text-am-ink';
+      } else {
+        step1Btn.disabled = true;
+        step1Btn.className = 'w-full sm:w-auto min-h-[54px] px-8 rounded-full bg-gray-200 text-gray-400 cursor-not-allowed font-black text-lg transition-all flex items-center justify-center gap-2';
+        step1Status.textContent = '請先點選一個今日心情';
+        step1Status.className = 'text-base sm:text-lg font-extrabold text-am-sub';
+      }
+
       const moodPill = document.getElementById('step2-mood-pill');
-      if (moodPill) {
+      if (moodPill && mood) {
         moodPill.textContent = `${mood.emoji} 今日心情：${mood.title}`;
       }
     }
 
     /* =========================================================================
-       5. STEP 1: MOOD CARDS
+       5. STEP 1: MOOD CARDS (NO PRESELECTION)
        ========================================================================= */
     function renderMoods() {
       const grid = document.getElementById('mood-grid');
@@ -942,11 +1025,12 @@
           <button
             type="button"
             onclick="selectMood('${m.id}')"
-            class="group relative overflow-hidden rounded-3xl p-6 sm:p-7 text-left text-white bg-gradient-to-br ${m.gradient} shadow-md hover:shadow-xl active:scale-[0.98] transition-all min-h-[156px] flex flex-col justify-between ${isSel ? 'ring-4 ring-am-red ring-offset-2' : ''}"
+            aria-pressed="${isSel}"
+            class="group relative overflow-hidden rounded-3xl p-6 sm:p-7 text-left text-white bg-gradient-to-br ${m.gradient} shadow-md hover:shadow-xl active:scale-[0.98] transition-all min-h-[156px] flex flex-col justify-between ${isSel ? 'ring-4 ring-am-red ring-offset-2 scale-[1.01]' : ''}"
           >
             <div class="flex items-start justify-between gap-3">
               <span class="text-4xl sm:text-5xl drop-shadow-sm" aria-hidden="true">${m.emoji}</span>
-              ${isSel ? '<span class="px-3 py-1 rounded-full bg-white/25 backdrop-blur-md text-xs font-black tracking-wide">已選</span>' : ''}
+              ${isSel ? '<span class="px-3 py-1 rounded-full bg-white text-am-red text-xs font-black tracking-wide shadow-sm">✓ 已選</span>' : ''}
             </div>
             <div class="mt-4">
               <div class="text-2xl font-black tracking-tight leading-snug">${m.title}</div>
@@ -960,11 +1044,11 @@
     function selectMood(moodId) {
       state.selectedMoodId = moodId;
       renderMoods();
-      goToStep(2);
+      updateStepUI();
     }
 
     /* =========================================================================
-       6. STEP 2: 12 ARTISTS & 3-TIER FACE PORTRAIT SYSTEM
+       6. STEP 2: 12 ARTISTS & 3-TIER ALL-FACE PORTRAIT SYSTEM
        ========================================================================= */
     function getArtistSvgPortrait(id) {
       const configs = {
@@ -1147,7 +1231,6 @@
       showToast('已清除所有已選歌星。');
     }
 
-    // Tier 1: Deezer Artist JSONP API
     function fetchDeezerPortrait(query) {
       return new Promise((resolve) => {
         const cbName = 'dzCb_' + Math.random().toString(36).slice(2, 10);
@@ -1199,7 +1282,6 @@
       });
     }
 
-    // Tier 2: Wikipedia REST Summary API (zh then en)
     async function fetchWikipediaPortrait(zhTitle, enTitle) {
       const urls = [
         zhTitle ? `https://zh.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(zhTitle)}` : null,
@@ -1245,9 +1327,240 @@
     }
 
     /* =========================================================================
-       7. STRICT PLAYLIST GENERATION & STEP 3 PLAYER
+       7. RUNTIME YOUTUBE VERIFICATION & SELF-HEALING RESOLVER
        ========================================================================= */
-    function generateAndPlay() {
+    function checkYtThumbnail(videoId) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        let done = false;
+        const finish = (ok) => {
+          if (!done) {
+            done = true;
+            clearTimeout(timer);
+            resolve(ok);
+          }
+        };
+        const timer = setTimeout(() => finish(false), 3000);
+        img.onload = () => finish(img.naturalWidth > 120);
+        img.onerror = () => finish(false);
+        img.src = `https://i.ytimg.com/vi/${encodeURIComponent(videoId)}/mqdefault.jpg`;
+      });
+    }
+
+    async function verifyYouTubeId(videoId) {
+      if (!videoId || !/^[a-zA-Z0-9_-]{11}$/.test(videoId)) return false;
+      if (typeof ytVerifyStore.verifiedIds[videoId] === 'boolean') {
+        return ytVerifyStore.verifiedIds[videoId];
+      }
+
+      // Parallel check: noembed metadata + mqdefault thumbnail naturalWidth > 120
+      const noembedPromise = (async () => {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 3000);
+        try {
+          const resp = await fetch(`https://noembed.com/embed?url=${encodeURIComponent('https://www.youtube.com/watch?v=' + videoId)}`, {
+            signal: ctrl.signal,
+          });
+          clearTimeout(timer);
+          if (!resp.ok) return false;
+          const data = await resp.json();
+          return Boolean(data && data.title && !data.error);
+        } catch (e) {
+          clearTimeout(timer);
+          return false;
+        }
+      })();
+
+      const [noembedOk, thumbOk] = await Promise.all([noembedPromise, checkYtThumbnail(videoId)]);
+      const isValid = Boolean(noembedOk && thumbOk);
+
+      ytVerifyStore.verifiedIds[videoId] = isValid;
+      saveYtVerifyStore();
+      return isValid;
+    }
+
+    function extract11CharVideoId(raw) {
+      if (!raw || typeof raw !== 'string') return null;
+      if (/^[a-zA-Z0-9_-]{11}$/.test(raw)) return raw;
+      const m = raw.match(/(?:v=|\/watch\?v=|youtu\.be\/|\/embed\/)([a-zA-Z0-9_-]{11})/);
+      return m ? m[1] : null;
+    }
+
+    async function queryPipedEndpoint(baseUrl, query) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 4500);
+      try {
+        const resp = await fetch(`${baseUrl}/search?q=${encodeURIComponent(query)}&filter=videos`, {
+          signal: ctrl.signal,
+        });
+        clearTimeout(timer);
+        if (!resp.ok) return [];
+        const data = await resp.json();
+        const items = Array.isArray(data && data.items) ? data.items : [];
+        const ids = [];
+        for (const item of items) {
+          const dur = Number(item.duration || 0);
+          if (dur >= 60 && dur <= 900) {
+            const vid = extract11CharVideoId(item.url || item.id);
+            if (vid) ids.push(vid);
+          }
+        }
+        return ids;
+      } catch (e) {
+        clearTimeout(timer);
+        return [];
+      }
+    }
+
+    async function queryInvidiousEndpoint(baseUrl, query) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 4500);
+      try {
+        const resp = await fetch(`${baseUrl}/api/v1/search?q=${encodeURIComponent(query)}&type=video`, {
+          signal: ctrl.signal,
+        });
+        clearTimeout(timer);
+        if (!resp.ok) return [];
+        const items = await resp.json();
+        if (!Array.isArray(items)) return [];
+        const ids = [];
+        for (const item of items) {
+          const dur = Number(item.lengthSeconds || 0);
+          if (dur >= 60 && dur <= 900) {
+            const vid = extract11CharVideoId(item.videoId);
+            if (vid) ids.push(vid);
+          }
+        }
+        return ids;
+      } catch (e) {
+        clearTimeout(timer);
+        return [];
+      }
+    }
+
+    async function resolveLiveYouTubeId(artist, title, excludeIds = new Set()) {
+      const query = `${artist} ${title}`;
+      const pipedHosts = [
+        'https://pipedapi.kavin.rocks',
+        'https://api.piped.private.coffee',
+        'https://pipedapi.adminforge.de',
+        'https://pipedapi.darkness.services',
+      ];
+      const invidiousHosts = [
+        'https://inv.nadeko.net',
+        'https://yewtu.be',
+        'https://invidious.nerdvpn.de',
+        'https://inv.tux.pizza',
+      ];
+
+      const tasks = [
+        ...pipedHosts.map((h) => queryPipedEndpoint(h, query)),
+        ...invidiousHosts.map((h) => queryInvidiousEndpoint(h, query)),
+      ];
+
+      // Race all endpoints; collect unique candidate IDs from whichever respond
+      const results = await Promise.allSettled(tasks);
+      const candidates = [];
+      const seen = new Set();
+      for (const r of results) {
+        if (r.status === 'fulfilled' && Array.isArray(r.value)) {
+          for (const vid of r.value) {
+            if (!seen.has(vid) && !excludeIds.has(vid)) {
+              seen.add(vid);
+              candidates.push(vid);
+            }
+          }
+        }
+      }
+
+      // Verify top candidates until we find a genuinely live YouTube video
+      for (const vid of candidates.slice(0, 6)) {
+        const ok = await verifyYouTubeId(vid);
+        if (ok) return vid;
+      }
+      return null;
+    }
+
+    async function ensureTrackVerified(track, forceResolve = false) {
+      if (!track) return false;
+
+      // Check if we already cached a healed ID for this song
+      if (!forceResolve && ytVerifyStore.resolvedSongs[track.id]) {
+        const cachedVid = ytVerifyStore.resolvedSongs[track.id];
+        const ok = await verifyYouTubeId(cachedVid);
+        if (ok) {
+          track.videoId = cachedVid;
+          track.verified = true;
+          return true;
+        }
+      }
+
+      // Check the track's current videoId
+      if (!forceResolve && track.videoId) {
+        const ok = await verifyYouTubeId(track.videoId);
+        if (ok) {
+          track.verified = true;
+          return true;
+        }
+      }
+
+      // Auto-heal by searching live Piped / Invidious mirrors
+      const exclude = new Set();
+      if (forceResolve && track.videoId) exclude.add(track.videoId);
+      const healedId = await resolveLiveYouTubeId(track.artist, track.title, exclude);
+      if (healedId) {
+        track.videoId = healedId;
+        track.verified = true;
+        ytVerifyStore.resolvedSongs[track.id] = healedId;
+        saveYtVerifyStore();
+        return true;
+      }
+
+      track.verified = false;
+      return false;
+    }
+
+    function updateMainYouTubeButton() {
+      const btn = document.getElementById('btn-open-yt-playlist');
+      const label = document.getElementById('btn-open-yt-playlist-label');
+      const fallbackBtn = document.getElementById('player-fallback-yt-btn');
+      if (!btn || !label) return;
+
+      const verifiedIds = state.playlist.filter((s) => s.verified && s.videoId).map((s) => s.videoId);
+      const selectedNames = Array.from(state.selectedArtistIds)
+        .map((id) => (ARTISTS.find((a) => a.id === id) || {}).name)
+        .filter(Boolean);
+
+      let url = '';
+      let text = '';
+
+      if (verifiedIds.length >= 2) {
+        url = `https://www.youtube.com/watch_videos?video_ids=${encodeURIComponent(verifiedIds.join(','))}`;
+        text = `📺 直接喺 YouTube 自動連播成張歌單（${verifiedIds.length} 首）`;
+      } else if (verifiedIds.length === 1) {
+        url = `https://www.youtube.com/watch?v=${encodeURIComponent(verifiedIds[0])}`;
+        text = '📺 直接喺 YouTube 播放呢首金曲';
+      } else {
+        const searchQ = `${selectedNames.join(' ')} 經典金曲`;
+        url = `https://www.youtube.com/results?search_query=${encodeURIComponent(searchQ)}`;
+        text = '📺 直接喺 YouTube 搜尋並播放已選歌星金曲';
+      }
+
+      btn.href = url;
+      label.textContent = text;
+      if (fallbackBtn) fallbackBtn.href = url;
+    }
+
+    /* =========================================================================
+       8. STRICT PLAYLIST GENERATION & STEP 3 ENTRY
+       ========================================================================= */
+    async function generateAndPlay() {
+      if (!state.selectedMoodId) {
+        showToast('請先點選一個今日心情！');
+        goToStep(1);
+        return;
+      }
+
       const customInput = document.getElementById('custom-artist-input');
       state.customArtistText = customInput ? customInput.value.trim() : '';
 
@@ -1276,17 +1589,25 @@
         return;
       }
 
-      // Case B: STRICTLY filter SONGS to ONLY selected artist IDs (NEVER add unselected artists!)
+      // Case B: STRICTLY filter SONGS to ONLY selected artist IDs
       const strictSongs = SONGS.filter((s) => state.selectedArtistIds.has(s.artistId));
       const moodMatches = strictSongs.filter((s) => s.moods.includes(state.selectedMoodId));
       const otherFromSameArtists = strictSongs.filter((s) => !s.moods.includes(state.selectedMoodId));
 
-      state.playlist = [...moodMatches, ...otherFromSameArtists];
+      // Clone song objects for this session with runtime verification flags
+      state.playlist = [...moodMatches, ...otherFromSameArtists].map((s) => ({
+        ...s,
+        verified: false,
+        healedTried: false,
+      }));
       state.currentIndex = 0;
       state.failedTrackIds.clear();
+      state.playlistSessionId += 1;
+      const mySession = state.playlistSessionId;
 
       document.getElementById('custom-only-panel').classList.add('hidden');
       document.getElementById('standard-player-layout').classList.remove('hidden');
+      document.getElementById('player-fallback-overlay').classList.add('hidden');
 
       const artistNames = selectedIds
         .map((id) => (ARTISTS.find((a) => a.id === id) || {}).name)
@@ -1294,11 +1615,7 @@
       const titleArtists = artistNames.length <= 3 ? artistNames.join('、') : `${artistNames.slice(0, 3).join('、')} 等 ${artistNames.length} 位歌星`;
       document.getElementById('player-playlist-title').textContent = `${titleArtists}・${mood.title}歌單`;
 
-      // Direct YouTube watch_videos multi-video auto-playlist URL
-      const videoIdsStr = state.playlist.map((s) => s.videoId).join(',');
-      document.getElementById('btn-open-yt-playlist').href = `https://www.youtube.com/watch_videos?video_ids=${encodeURIComponent(videoIdsStr)}`;
-
-      // If user also typed a custom artist alongside preset artists, show a helpful bonus YouTube link
+      // Bonus YouTube link if user also typed a custom artist alongside preset artists
       const extraWrap = document.getElementById('custom-artist-extra-link-wrap');
       const extraLink = document.getElementById('custom-artist-extra-link');
       if (state.customArtistText) {
@@ -1310,46 +1627,92 @@
       }
 
       goToStep(3);
+      updateMainYouTubeButton();
       renderTracklist();
-      loadTrack(0, true);
+
+      // Verify & auto-heal first track before loading into player
+      await loadTrack(0, true);
+
+      // Verify & auto-heal remaining tracks in background
+      verifyRemainingPlaylistInBackground(mySession);
+    }
+
+    async function verifyRemainingPlaylistInBackground(sessionId) {
+      for (let i = 1; i < state.playlist.length; i++) {
+        if (state.playlistSessionId !== sessionId) return;
+        const track = state.playlist[i];
+        if (!track.verified) {
+          await ensureTrackVerified(track, false);
+          if (state.playlistSessionId !== sessionId) return;
+          updateMainYouTubeButton();
+          renderTracklist();
+        }
+      }
     }
 
     /* =========================================================================
-       8. YOUTUBE IFRAME API PLAYER & ERROR FALLBACK
+       9. YOUTUBE IFRAME API PLAYER & ERROR SELF-HEALING
        ========================================================================= */
     window.onYouTubeIframeAPIReady = function () {
       state.ytApiReady = true;
       if (state.step === 3 && state.playlist.length > 0 && !state.ytPlayer) {
-        initOrLoadYouTube(state.playlist[state.currentIndex].videoId, true);
+        const track = state.playlist[state.currentIndex];
+        if (track && track.verified) {
+          initOrLoadYouTube(track.videoId, true);
+        }
       }
     };
 
+    function showLoadingOverlay(msg = '正在為你搵緊最清晰版本…') {
+      const el = document.getElementById('player-loading-overlay');
+      const txt = document.getElementById('player-loading-text');
+      if (txt) txt.textContent = msg;
+      if (el) el.classList.remove('hidden');
+    }
+
+    function hideLoadingOverlay() {
+      const el = document.getElementById('player-loading-overlay');
+      if (el) el.classList.add('hidden');
+    }
+
     function initOrLoadYouTube(videoId, autoplay) {
       hidePlayerNotice();
+      document.getElementById('player-fallback-overlay').classList.add('hidden');
+
+      const playerVars = {
+        autoplay: autoplay ? 1 : 0,
+        playsinline: 1,
+        rel: 0,
+        modestbranding: 1,
+        hl: 'zh-TW',
+      };
+      if (window.location.origin && window.location.origin.startsWith('http')) {
+        playerVars.origin = window.location.origin;
+      }
+
       if (!state.ytApiReady || typeof YT === 'undefined' || !YT.Player) {
-        // Fallback direct iframe if API script hasn't finished yet
         const mount = document.getElementById('yt-player-mount');
-        mount.innerHTML = `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${encodeURIComponent(videoId)}?autoplay=${autoplay ? 1 : 0}&playsinline=1&rel=0&modestbranding=1&hl=zh-TW" title="YouTube 金曲播放器" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+        const originParam = playerVars.origin ? `&origin=${encodeURIComponent(playerVars.origin)}` : '';
+        mount.innerHTML = `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${encodeURIComponent(videoId)}?autoplay=${autoplay ? 1 : 0}&playsinline=1&rel=0&modestbranding=1&hl=zh-TW${originParam}" title="YouTube 金曲播放器" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
         return;
       }
 
       if (!state.ytPlayer) {
         state.ytPlayer = new YT.Player('yt-player-mount', {
+          host: 'https://www.youtube.com',
           width: '100%',
           height: '100%',
           videoId: videoId,
-          playerVars: {
-            autoplay: autoplay ? 1 : 0,
-            playsinline: 1,
-            rel: 0,
-            modestbranding: 1,
-            hl: 'zh-TW',
-          },
+          playerVars: playerVars,
           events: {
             onReady: (e) => {
               try {
                 const iframe = e.target.getIframe();
-                if (iframe) iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+                if (iframe) {
+                  iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+                  iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+                  iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+                }
                 e.target.setVolume(state.volume);
                 if (autoplay) e.target.playVideo();
               } catch (err) {}
@@ -1372,6 +1735,7 @@
     function onPlayerStateChange(event) {
       if (event.data === YT.PlayerState.PLAYING) {
         state.isPlaying = true;
+        hideLoadingOverlay();
         hidePlayerNotice();
         updatePlayPauseUI();
         renderTracklist();
@@ -1388,25 +1752,42 @@
       }
     }
 
-    function onPlayerError(event) {
+    async function onPlayerError(event) {
       const current = state.playlist[state.currentIndex];
-      if (current) {
-        state.failedTrackIds.add(current.id);
+      const mySession = state.playlistSessionId;
+      if (!current) return;
+
+      // First time this track hits an embed error (2, 5, 100, 101, 150), try to auto-heal a fresh embeddable upload
+      if (!current.healedTried) {
+        current.healedTried = true;
+        showLoadingOverlay(`正在為《${current.title}》搵緊另一個可播放版本…`);
+        const ok = await ensureTrackVerified(current, true);
+        if (state.playlistSessionId !== mySession) return;
+        hideLoadingOverlay();
+        updateMainYouTubeButton();
+        renderTracklist();
+        if (ok) {
+          initOrLoadYouTube(current.videoId, true);
+          return;
+        }
       }
 
-      // Prevent infinite error loop if every track in a small playlist fails
+      // Mark track as failed and advance cleanly
+      state.failedTrackIds.add(current.id);
+
       if (state.failedTrackIds.size >= state.playlist.length) {
-        showPlayerNotice('呢張歌單嘅影片暫時受版權限制未能喺網頁內播放，請撳下面紅色大掣「📺 直接喺 YouTube 自動連播成張歌單」！');
-        const ytBtn = document.getElementById('btn-open-yt-playlist');
-        if (ytBtn) ytBtn.classList.add('ring-4', 'ring-amber-300');
+        updateMainYouTubeButton();
+        document.getElementById('player-fallback-overlay').classList.remove('hidden');
         return;
       }
 
-      showPlayerNotice('呢首歌受版權限制未能在網頁播放，正自動跳去下一首...');
+      showPlayerNotice(`《${current.title}》暫時受限未能在網頁內播放，正自動跳去下一首…`);
       clearTimeout(state.skipTimeoutId);
       state.skipTimeoutId = setTimeout(() => {
-        nextTrack();
-      }, 1800);
+        if (state.playlistSessionId === mySession) {
+          nextTrack();
+        }
+      }, 1500);
     }
 
     function showPlayerNotice(msg) {
@@ -1423,19 +1804,46 @@
       if (banner) banner.classList.add('hidden');
     }
 
-    function loadTrack(index, autoplay = true) {
+    async function loadTrack(index, autoplay = true) {
       if (state.playlist.length === 0) return;
       clearTimeout(state.skipTimeoutId);
       state.currentIndex = (index + state.playlist.length) % state.playlist.length;
       const track = state.playlist[state.currentIndex];
+      const mySession = state.playlistSessionId;
 
       document.getElementById('now-playing-title').textContent = track.title;
       document.getElementById('now-playing-artist').textContent = `${track.artist}・${track.year}`;
       document.getElementById('now-playing-counter').textContent = `${state.currentIndex + 1} / ${state.playlist.length}`;
       document.getElementById('now-playing-avatar').innerHTML = renderArtistAvatarHtml(track.artistId);
+      document.getElementById('now-playing-verified-badge').classList.toggle('hidden', !track.verified);
 
       renderTracklist();
-      initOrLoadYouTube(track.videoId, autoplay);
+
+      if (!track.verified) {
+        showLoadingOverlay('正在為你搵緊最清晰版本…');
+        await ensureTrackVerified(track, false);
+        if (state.playlistSessionId !== mySession) return;
+        hideLoadingOverlay();
+        updateMainYouTubeButton();
+        document.getElementById('now-playing-verified-badge').classList.toggle('hidden', !track.verified);
+        renderTracklist();
+      }
+
+      if (track.verified && track.videoId) {
+        initOrLoadYouTube(track.videoId, autoplay);
+      } else {
+        // Track could not be verified (e.g., all mirrors offline); mark failed & try next or show fallback
+        state.failedTrackIds.add(track.id);
+        if (state.failedTrackIds.size >= state.playlist.length) {
+          updateMainYouTubeButton();
+          document.getElementById('player-fallback-overlay').classList.remove('hidden');
+        } else {
+          showPlayerNotice(`暫時搵唔到《${track.title}》嘅嵌入影片，正跳去下一首…`);
+          state.skipTimeoutId = setTimeout(() => {
+            if (state.playlistSessionId === mySession) nextTrack();
+          }, 1200);
+        }
+      }
     }
 
     function pausePlaybackSilently() {
@@ -1521,7 +1929,7 @@
     }
 
     /* =========================================================================
-       9. SLEEP TIMER
+       10. SLEEP TIMER
        ========================================================================= */
     function setSleepTimer(minutes) {
       clearInterval(state.sleepIntervalId);
@@ -1571,7 +1979,7 @@
     }
 
     /* =========================================================================
-       10. UP NEXT TRACKLIST RENDERER
+       11. UP NEXT TRACKLIST RENDERER (SAFE YOUTUBE LINKS)
        ========================================================================= */
     function renderTracklist() {
       const container = document.getElementById('tracklist-container');
@@ -1579,13 +1987,14 @@
 
       container.innerHTML = state.playlist.map((track, idx) => {
         const isCurrent = idx === state.currentIndex;
-        const ytWatchUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(track.videoId)}`;
-        const ytSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(track.artist + ' ' + track.title)}`;
+        // Safe link: only link directly to watch?v= if verified; otherwise open guaranteed-working YouTube search
+        const ytSafeUrl = track.verified && track.videoId
+          ? `https://www.youtube.com/watch?v=${encodeURIComponent(track.videoId)}`
+          : `https://www.youtube.com/results?search_query=${encodeURIComponent(track.artist + ' ' + track.title)}`;
 
         return `
           <div class="rounded-2xl p-3 transition-all border ${isCurrent ? 'bg-white border-am-red/40 shadow-md' : 'bg-white/75 hover:bg-white border-black/[0.06]'}">
             <div class="flex items-center gap-3">
-              <!-- Play Track Click Area -->
               <button
                 type="button"
                 onclick="loadTrack(${idx}, true)"
@@ -1605,15 +2014,19 @@
                       </span>
                     ` : ''}
                   </div>
-                  <div class="text-xs sm:text-sm font-semibold text-am-sub truncate">${track.artist}・${track.year}</div>
+                  <div class="flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-am-sub truncate">
+                    <span>${track.artist}・${track.year}</span>
+                    ${track.verified ? '<span class="text-emerald-600 font-extrabold">✓</span>' : ''}
+                  </div>
                 </div>
               </button>
 
-              <!-- Compact YouTube Links -->
-              <div class="flex flex-col gap-1 shrink-0">
-                <a href="${ytWatchUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-[#FA243C]/10 hover:bg-[#FA243C]/20 text-am-red text-xs font-extrabold text-center transition-colors">YouTube</a>
-                <a href="${ytSearchUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-am-surface hover:bg-gray-200 text-am-sub text-xs font-bold text-center transition-colors">搵其他片</a>
-              </div>
+              <a
+                href="${ytSafeUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="shrink-0 min-h-[40px] px-3 rounded-xl bg-[#FA243C]/10 hover:bg-[#FA243C]/20 text-am-red text-xs font-extrabold flex items-center justify-center transition-colors"
+              >喺 YouTube 開</a>
             </div>
           </div>
         `;
@@ -1621,7 +2034,7 @@
     }
 
     /* =========================================================================
-       11. FAVORITES (LOCALSTORAGE) MODAL
+       12. FAVORITES (LOCALSTORAGE) MODAL
        ========================================================================= */
     function getFavorites() {
       try {
